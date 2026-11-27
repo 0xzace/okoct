@@ -39,7 +39,7 @@
 - 完成本地静态构建/HTTP 预览爬取、页面快照和统一 SEO 规则结果格式。
 - 完成 metadata、indexability、canonical、sitemap、robots、JSON-LD、内部链接、redirect、hreflang、图片、重复内容和关键词候选分析。
 - 完成审计报告、JSON/CSV 产物、基线比较、SEO quality gate 和 SEO CLI。
-- 本地构建审计与门禁可通过；Lighthouse 仅作为显式实验室命令，真实用户 Core Web Vitals、Search Console、真实关键词和生产部署仍 Pending。
+- 本地构建审计与门禁可通过；远程 GitHub Actions CI 已 VERIFIED；Lighthouse 仅作为显式实验室命令，真实用户 Core Web Vitals、Search Console、真实关键词仍 Pending，自动生产部署因 artifact 校验失败为 BLOCKED。
 - 工程证据见 [V0.4 验证记录](../evidence/V0.4-VERIFICATION.md)。
 
 ## 不在路线图默认范围内

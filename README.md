@@ -47,7 +47,7 @@ pnpm exec playwright test tests/e2e/accessibility.spec.ts
 
 V0.1 的内容 fixture 明确标记为 `draft`、`test-only` 和不可索引。正式医学内容必须具备可验证来源，并经过真实的事实核查、专业医学审核、合规审核和翻译审核后，才允许进入公开构建。自动化门禁不能替代专业人员审核。
 
-本地 Docker 镜像构建、Nginx 容器 HTTP/安全头检查和基础 VPS/DNS/TLS 部署已完成；V0.4 SEO 审计只针对本地静态构建，Docker daemon、远程 GitHub Actions、Cloudflare、Search Console、真实用户性能测量和正式医学审核仍为 Pending。本仓库不包含生产凭据。
+本地 Docker 镜像构建、Nginx 容器 HTTP/安全头检查和基础 VPS/DNS/TLS 部署已完成；V0.4 远程 GitHub Actions CI 已通过，但自动生产部署在 artifact 校验处失败并保持 BLOCKED。Cloudflare、Search Console、真实用户性能测量和正式医学审核仍为 Pending。本仓库不包含生产凭据。
 
 ## 文档
 

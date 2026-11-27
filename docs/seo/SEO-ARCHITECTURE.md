@@ -1,6 +1,6 @@
 # V0.4 SEO Architecture
 
-状态：V0.4 工程实现中；正式医学内容、Search Console、真实用户性能和生产发布仍为 Pending。
+状态：V0.4 工程实现 VERIFIED；远程 CI VERIFIED；自动生产部署 BLOCKED；正式医学内容、Search Console 和真实用户性能仍为 Pending。
 
 ## 数据流
 

@@ -16,7 +16,7 @@
 - [x] SEO metadata/sitemap/robots 验证 — VERIFIED
 - [x] 内容发布门禁 — VERIFIED
 - [x] Docker/Nginx 配置存在 — DONE；本地镜像构建因 Docker daemon 不可用而未验证
-- [x] GitHub Actions 配置存在 — DONE；远程运行 Pending
+- [x] GitHub Actions 配置存在 — VERIFIED；`main` 远程 CI 已成功，Deploy workflow 在 artifact 校验处失败
 
 ## 医疗、法律和隐私门
 
@@ -53,7 +53,7 @@
 - [x] JSON-LD、hreflang、内部链接、图片和重复内容候选校验 — VERIFIED
 - [x] SEO 报告、CSV/JSON 产物和回归比较 — VERIFIED
 - [x] SEO CLI 和本地质量门禁 — VERIFIED
-- [x] CI 执行入口和报告 artifact 配置 — DONE；远程执行 Pending
+- [x] CI 执行入口和报告 artifact 配置 — VERIFIED；远程 CI 已执行成功
 - [ ] Lighthouse 实验室报告 — PENDING，需在可用浏览器环境实际运行
 - [ ] 真实用户 Core Web Vitals — PENDING；不能由本地审计替代
 - [ ] 生产服务器/Nginx 重定向和 HTTP 爬取验证 — PENDING
