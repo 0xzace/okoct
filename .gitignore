@@ -16,3 +16,4 @@ seo-lab/audits/*
 !.env.example
 .DS_Store
 .codegraph/
+.artifacts/
