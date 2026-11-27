@@ -8,6 +8,7 @@ export default [
   {
     ignores: [
       "dist/**",
+      ".artifacts/**",
       "node_modules/**",
       ".astro/**",
       "coverage/**",
