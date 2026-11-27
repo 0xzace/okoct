@@ -1,0 +1,72 @@
+{
+  "market": "TH",
+  "locale": "th",
+  "searchEngine": "google",
+  "researchDate": "2026-11-27",
+  "provider": "openseo",
+  "method": "get_keyword_metrics for exact seed keywords after research_keywords seed discovery",
+  "metricDefinitions": {
+    "searchVolume": "monthly searches",
+    "keywordDifficulty": "keyword difficulty 0-100",
+    "cpc": "USD",
+    "competition": "paid competition 0-1"
+  },
+  "limitations": [
+    "Metrics are provider estimates for the selected Thailand market and date.",
+    "Google Ads close variants may share search volume; values must not be summed across variants.",
+    "No keyword metric implies medical evidence, regulatory approval, or publication eligibility."
+  ],
+  "records": [
+    {
+      "id": "KW-TH-RESEARCH-000001",
+      "keyword": "ปากกาลดน้ำหนัก",
+      "intent": "informational",
+      "evidenceState": "verified",
+      "searchVolume": 27100,
+      "keywordDifficulty": 0,
+      "cpc": 0.52,
+      "paidCompetition": 0.88
+    },
+    {
+      "id": "KW-TH-RESEARCH-000002",
+      "keyword": "ยาฉีดลดน้ำหนัก",
+      "intent": "informational",
+      "evidenceState": "verified",
+      "searchVolume": 1000,
+      "keywordDifficulty": 0,
+      "cpc": 0.42,
+      "paidCompetition": 0.57
+    },
+    {
+      "id": "KW-TH-RESEARCH-000003",
+      "keyword": "GLP-1 คืออะไร",
+      "intent": "informational",
+      "evidenceState": "verified",
+      "searchVolume": 320,
+      "keywordDifficulty": null,
+      "cpc": 1.06,
+      "paidCompetition": 0.51
+    },
+    {
+      "id": "KW-TH-RESEARCH-000004",
+      "keyword": "การควบคุมน้ำหนัก",
+      "intent": "informational",
+      "evidenceState": "verified",
+      "searchVolume": 110,
+      "keywordDifficulty": 0,
+      "cpc": 0.31,
+      "paidCompetition": 0.32
+    },
+    {
+      "id": "KW-TH-RESEARCH-000005",
+      "keyword": "ผลข้างเคียงของปากกาลดน้ำหนัก",
+      "intent": "unknown",
+      "evidenceState": "verified",
+      "searchVolume": null,
+      "keywordDifficulty": null,
+      "cpc": null,
+      "paidCompetition": null,
+      "limitation": "Provider returned no measurable search volume for this exact query."
+    }
+  ]
+}

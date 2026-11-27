@@ -63,6 +63,9 @@ async function run() {
 
   if (command === "keyword:research") {
     const records = await loadKeywordSeeds();
+    const researched = await readJson(
+      "seo-lab/keywords/th/researched-2026-11-27.json",
+    );
     const errors = validateKeywordRecords(records);
     if (errors.length > 0) return fail(errors.join("; "));
     const byState = Object.groupBy(records, (record) => record.evidenceState);
@@ -72,6 +75,9 @@ async function run() {
         states: Object.fromEntries(
           Object.entries(byState).map(([key, values]) => [key, values.length]),
         ),
+        researchedExactKeywords: researched.records.filter(
+          (record) => record.evidenceState === "verified",
+        ).length,
       },
       renderEvidenceReport("Thailand keyword research", [
         {
@@ -79,8 +85,12 @@ async function run() {
           body: `${records.length} candidate seed records; no demand metrics were assigned.`,
         },
         {
+          title: "Verified data",
+          body: `${researched.records.filter((record) => record.evidenceState === "verified").length} exact Thai keyword records contain provider metrics; see the repository evidence file.`,
+        },
+        {
           title: "Pending",
-          body: "Authorized keyword metrics and SERP research remain pending.",
+          body: "English and Chinese metrics, Search Console data, and additional Thai research remain pending.",
         },
       ]),
     );

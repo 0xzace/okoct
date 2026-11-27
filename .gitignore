@@ -8,6 +8,14 @@ output/playwright/*.png
 output/lighthouse/
 seo-lab/reports/*
 !seo-lab/reports/.gitkeep
+!seo-lab/reports/THAILAND-MARKET-REPORT.md
+!seo-lab/reports/THAILAND-KEYWORD-REPORT.md
+!seo-lab/reports/THAILAND-SERP-REPORT.md
+!seo-lab/reports/COMPETITOR-ANALYSIS.md
+!seo-lab/reports/LOCALIZED-CONTENT-PLAN.md
+!seo-lab/reports/MEDICAL-TERMINOLOGY-REPORT.md
+!seo-lab/reports/REGULATORY-SOURCE-REPORT.md
+!seo-lab/reports/INTERNATIONAL-SEO-AUDIT.md
 seo-lab/audits/*
 !seo-lab/audits/.gitkeep
 .playwright-cli/
