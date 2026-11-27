@@ -1,0 +1,104 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  parseKeywordImport,
+  validateResearchRecord,
+} from "../../../src/localization/research/import";
+import type { KeywordResearchRecord } from "../../../src/localization/research/types";
+
+const record = (
+  overrides: Partial<KeywordResearchRecord> = {},
+): KeywordResearchRecord => ({
+  id: "KW-TH-000001",
+  keyword: "ปากกาลดน้ำหนัก",
+  locale: "th",
+  market: "TH",
+  searchEngine: "google",
+  intent: "informational",
+  evidenceState: "candidate",
+  topicId: null,
+  source: {
+    provider: "user-supplied",
+    dataset: "V0.5 seed list",
+    method: "manual seed transcription",
+    researchedAt: "2026-11-27",
+    sourceUrl: null,
+    limitations: ["Seed candidate; demand metrics not researched."],
+  },
+  metrics: {
+    searchVolume: null,
+    keywordDifficulty: null,
+    cpc: null,
+  },
+  serpFeatures: [],
+  ...overrides,
+});
+
+describe("international research import", () => {
+  it("accepts a candidate seed and preserves unknown metrics as null", () => {
+    const result = parseKeywordImport(JSON.stringify([record()]), "json");
+
+    expect(result.issues).toEqual([]);
+    expect(result.records[0]).toMatchObject({
+      id: "KW-TH-000001",
+      evidenceState: "candidate",
+      metrics: { searchVolume: null, keywordDifficulty: null, cpc: null },
+    });
+  });
+
+  it("imports CSV records and supports quoted keywords", () => {
+    const csv = [
+      "id,keyword,locale,market,provider,evidenceState,researchedAt,searchVolume,keywordDifficulty,cpc",
+      'KW-TH-000002,"GLP-1 คืออะไร",th,TH,manual,pending,2026-11-27,,,',
+    ].join("\n");
+
+    const result = parseKeywordImport(csv, "csv");
+
+    expect(result.issues).toEqual([]);
+    expect(result.records[0]).toMatchObject({
+      id: "KW-TH-000002",
+      keyword: "GLP-1 คืออะไร",
+      evidenceState: "pending",
+      metrics: { searchVolume: null, keywordDifficulty: null, cpc: null },
+    });
+  });
+
+  it("rejects duplicates, market mismatch, unsupported providers, and invalid metrics", () => {
+    const result = parseKeywordImport(
+      JSON.stringify([
+        record(),
+        record({
+          locale: "en",
+          market: "US" as "TH",
+          source: { ...record().source, provider: "unknown" as "manual" },
+          metrics: { searchVolume: -1, keywordDifficulty: null, cpc: null },
+        }),
+      ]),
+      "json",
+    );
+
+    expect(result.records).toHaveLength(2);
+    expect(result.issues.map((issue) => issue.code)).toEqual(
+      expect.arrayContaining([
+        "RESEARCH_DUPLICATE_ID",
+        "RESEARCH_MARKET_MISMATCH",
+        "RESEARCH_PROVIDER_UNSUPPORTED",
+        "RESEARCH_METRIC_INVALID",
+      ]),
+    );
+  });
+
+  it("validates SERP evidence without inventing ranking data", () => {
+    expect(
+      validateResearchRecord({
+        ...record(),
+        evidenceState: "blocked",
+        source: {
+          ...record().source,
+          method: "no authorized SERP source available",
+          limitations: ["No SERP result was collected."],
+        },
+      }),
+    ).toEqual([]);
+  });
+});

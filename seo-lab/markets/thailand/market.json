@@ -1,0 +1,18 @@
+{
+  "id": "THAILAND",
+  "countryCode": "TH",
+  "primaryLanguage": "th",
+  "supportedLanguages": ["th", "en", "zh-Hans"],
+  "searchEngine": "google",
+  "searchMarket": "Thailand",
+  "regulatoryJurisdiction": "Thailand",
+  "timezone": "Asia/Bangkok",
+  "localizedUrlStrategy": "subdirectory",
+  "contentPriority": { "th": "P0", "en": "P1", "zh-Hans": "P2" },
+  "status": "candidate",
+  "source": "V0.5 product scope",
+  "researchedAt": "2026-11-27",
+  "limitations": [
+    "Market configuration is an engineering scope record, not a regulatory conclusion."
+  ]
+}

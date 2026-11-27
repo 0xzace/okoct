@@ -1,0 +1,68 @@
+[
+  {
+    "id": "KW-EN-000001",
+    "keyword": "weight loss injections",
+    "locale": "en",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "mixed",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed translation",
+      "method": "manual candidate transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Localized candidate; English Thailand demand and SERP are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-EN-000002",
+    "keyword": "what is GLP-1",
+    "locale": "en",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed translation",
+      "method": "manual candidate transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Localized candidate; English Thailand demand and SERP are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-EN-000003",
+    "keyword": "weight management Thailand",
+    "locale": "en",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed translation",
+      "method": "manual candidate transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Localized candidate; English Thailand demand and SERP are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "KW-ZH-000001",
+    "keyword": "减肥针",
+    "locale": "zh-Hans",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "mixed",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed translation",
+      "method": "manual candidate transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Localized candidate; Chinese Thailand demand and SERP are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-ZH-000002",
+    "keyword": "什么是 GLP-1",
+    "locale": "zh-Hans",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed translation",
+      "method": "manual candidate transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Localized candidate; Chinese Thailand demand and SERP are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-ZH-000003",
+    "keyword": "泰国体重管理",
+    "locale": "zh-Hans",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed translation",
+      "method": "manual candidate transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Localized candidate; Chinese Thailand demand and SERP are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  }
+]
