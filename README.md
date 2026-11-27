@@ -1,6 +1,6 @@
 # OKOCT Health
 
-OKOCT Health 是面向泰国市场的独立、非商业健康知识网站。当前版本为 `0.4.0`，在 V0.3 Content Engine 基础上完成本地 Technical SEO Engine；当前仍不发布未经真实专业审核的正式医学文章。
+OKOCT Health 是面向泰国市场的独立、非商业健康知识网站。当前版本为 `0.5.0`，在 V0.4 Technical SEO Engine 基础上完成 Thailand-first International SEO & Localization 基础；当前仍不发布未经真实专业审核的正式医学文章。
 
 ## 当前范围
 
@@ -12,6 +12,7 @@ OKOCT Health 是面向泰国市场的独立、非商业健康知识网站。当�
 - 内容为空时隐藏重复的文章/研究区块；正式内容必须通过发布门禁后才显示摘要。
 - V0.3 Content Engine：类型安全实体、主题/关键词/brief、参考文献、审核记录、生命周期、统一 repository、fail-closed 发布门禁、文章页面和内容审计。
 - V0.4 Technical SEO Engine：本地 dist/HTTP 爬取、metadata/indexability/canonical/sitemap/robots/JSON-LD/hreflang/内部链接/图片/重复内容/关键词规则、审计报告、回归基线和质量门禁。
+- V0.5 International SEO & Thailand Localization：Thailand market/locale contract、独立本地化 metadata、research provenance、Thai keyword/SERP evidence registry、三语言术语/监管来源/翻译 revision 校验、国际 SEO audit CLI 和 Build Once, Deploy Same Artifact 部署契约。
 - 移动端紧凑导航、Escape/焦点管理、axe-core 检查、生产构建截图和 Lighthouse 实验室基线。
 - Vitest、Playwright、TypeScript、ESLint、Prettier、Pagefind、Docker、Nginx 和 GitHub Actions 配置。
 
@@ -47,7 +48,7 @@ pnpm exec playwright test tests/e2e/accessibility.spec.ts
 
 V0.1 的内容 fixture 明确标记为 `draft`、`test-only` 和不可索引。正式医学内容必须具备可验证来源，并经过真实的事实核查、专业医学审核、合规审核和翻译审核后，才允许进入公开构建。自动化门禁不能替代专业人员审核。
 
-本地 Docker 镜像构建、Nginx 容器 HTTP/安全头检查和基础 VPS/DNS/TLS 部署已完成；V0.4 远程 GitHub Actions CI 已通过，但自动生产部署在 artifact 校验处失败并保持 BLOCKED。Cloudflare、Search Console、真实用户性能测量和正式医学审核仍为 Pending。本仓库不包含生产凭据。
+本地 Docker 镜像构建、Nginx 容器 HTTP/安全头检查已通过；V0.5 已修复 GitHub Actions artifact 路径契约，但未执行生产 SSH 部署。Cloudflare、Search Console、真实用户性能测量、正式医学审核、法律审核和专业翻译审核仍为 Pending。本仓库不包含生产凭据。
 
 ## 文档
 
@@ -66,5 +67,7 @@ V0.1 的内容 fixture 明确标记为 `draft`、`test-only` 和不可索引。�
 - [V0.3 内容架构](docs/content/CONTENT-ARCHITECTURE.md)
 - [V0.3 任务状态](docs/roadmap/V0.3-TASKS.md)
 - [V0.4 Technical SEO 任务状态](docs/roadmap/V0.4-TASKS.md)
+- [V0.5 International SEO 任务状态](docs/roadmap/V0.5-TASKS.md)
+- [V0.5 验证证据](docs/evidence/V0.5-VERIFICATION.md)
 - [V0.4 SEO 架构](docs/seo/SEO-ARCHITECTURE.md)
 - [V0.4 SEO 规则](docs/seo/SEO-AUDIT-RULES.md)

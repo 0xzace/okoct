@@ -24,3 +24,9 @@
 ## 维护检查
 
 新增页面时，必须同时更新路由定义、可用语言集合、页面静态路径、字典、SEO 测试和 sitemap 期望集合。
+
+## V0.5 国际化验证
+
+`pnpm localization:audit` 复用本地静态 crawl，检查 locale metadata、self canonical、hreflang target/reciprocal、noindex translation relationship、localized keyword mapping、translation revision/hash 和 jurisdiction reference。当前没有公开文章，因此 article-level keyword mapping 和 translation revision checks 等待第一篇真实文章进入 Publication Gate 后执行。
+
+研究数据和报告位于 `seo-lab/keywords/`、`seo-lab/serp/`、`seo-lab/competitors/` 和 `seo-lab/reports/`。OpenSEO 研究结果记录为 provider evidence，不等于 Google 收录、医学证据、法律意见或发布批准。

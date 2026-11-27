@@ -57,3 +57,21 @@
 - [ ] Lighthouse 实验室报告 — PENDING，需在可用浏览器环境实际运行
 - [ ] 真实用户 Core Web Vitals — PENDING；不能由本地审计替代
 - [ ] 生产服务器/Nginx 重定向和 HTTP 爬取验证 — PENDING
+
+## V0.5 International SEO & Thailand Localization 工程门
+
+- [x] Thailand market/locale contract — VERIFIED
+- [x] Independent localized metadata validation — VERIFIED
+- [x] Keyword/SERP provenance and null-metric rules — VERIFIED；Thai OpenSEO evidence recorded
+- [x] Terminology, regulatory-source and translation revision validation — VERIFIED
+- [x] International SEO audit and localization CLI — VERIFIED；0 current international issues
+- [x] Build Once, Deploy Same Artifact contract — VERIFIED；local package/manifest/download-layout tests pass
+- [x] TypeScript, lint, formatting, unit, integration and E2E — VERIFIED
+- [x] Static build, SEO audit, SEO gate and SEO regression — VERIFIED
+- [x] Docker build and Nginx HTTP verification — VERIFIED
+- [x] Thai/English/Chinese local Lighthouse laboratory runs — VERIFIED；results are local single-run evidence only
+- [ ] Professional medical review — PENDING
+- [ ] Legal/compliance review — PENDING
+- [ ] Professional translation review — PENDING
+- [ ] Search Console and production user data — PENDING
+- [ ] Production deployment authorization — PENDING
