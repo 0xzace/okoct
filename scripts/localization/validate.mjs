@@ -206,26 +206,43 @@ export function validateSerpRecords(records) {
       !LOCALES.includes(record.locale)
     )
       errors.push(`SERP market/locale/keyword invalid: ${record.id}`);
-    if (!record.keywordId || record.searchEngine !== "google" || !record.device)
+    if (
+      !/^KW-[A-Z0-9-]+$/.test(record.keywordId ?? "") ||
+      record.searchEngine !== "google" ||
+      !["desktop", "mobile"].includes(record.device)
+    )
       errors.push(`SERP typed fields missing: ${record.id}`);
-    if (!record.searchedAt || !record.method)
+    if (
+      !record.searchedAt ||
+      Number.isNaN(Date.parse(record.searchedAt)) ||
+      !record.method
+    )
       errors.push(`SERP provenance missing: ${record.id}`);
     if (!Array.isArray(record.organicResults))
       errors.push(`SERP organic results missing: ${record.id}`);
     if (!EVIDENCE_STATES.includes(record.evidenceState))
       errors.push(`SERP evidence state invalid: ${record.id}`);
+    if (!Array.isArray(record.serpFeatures))
+      errors.push(`SERP features missing: ${record.id}`);
     if (
       !record.source ||
       record.source.provider !== "openseo" ||
       !record.source.dataset ||
-      !record.source.researchedAt
+      !record.source.researchedAt ||
+      !Array.isArray(record.source.limitations)
     )
       errors.push(`SERP source provenance missing: ${record.id}`);
     for (const result of record.organicResults ?? []) {
       if (
         !Number.isInteger(result.position) ||
         result.position < 1 ||
-        !result.title
+        !result.title ||
+        (result.url !== null &&
+          (typeof result.url !== "string" ||
+            !/^https?:\/\//.test(result.url))) ||
+        (result.domain !== undefined && typeof result.domain !== "string") ||
+        (result.seenIn !== undefined &&
+          (!Number.isInteger(result.seenIn) || result.seenIn < 1))
       ) {
         errors.push(`SERP organic result invalid: ${record.id}`);
       }
@@ -277,6 +294,53 @@ export function validateRegulatoryRecords(records) {
       errors.push(`regulatory status/date invalid: ${record.id}`);
     if (!Array.isArray(record.applicableTopics))
       errors.push(`regulatory topics missing: ${record.id}`);
+  }
+  return errors;
+}
+
+export function validateTranslationReviews(records) {
+  const errors = [];
+  for (const record of records) {
+    if (!record.sourceArticleId || !record.targetArticleId)
+      errors.push("translation article IDs are required");
+    if (!Number.isInteger(record.sourceRevision) || record.sourceRevision < 1)
+      errors.push(
+        `translation source revision invalid: ${record.targetArticleId ?? "missing"}`,
+      );
+    if (!Number.isInteger(record.targetRevision) || record.targetRevision < 1)
+      errors.push(
+        `translation target revision invalid: ${record.targetArticleId ?? "missing"}`,
+      );
+    if (!record.contentHash || !record.reviewerId)
+      errors.push(
+        `translation reviewer/hash missing: ${record.targetArticleId ?? "missing"}`,
+      );
+    if (!Array.isArray(record.reviewScope) || record.reviewScope.length === 0)
+      errors.push(
+        `translation review scope missing: ${record.targetArticleId ?? "missing"}`,
+      );
+    if (!record.reviewDate || Number.isNaN(Date.parse(record.reviewDate)))
+      errors.push(
+        `translation review date invalid: ${record.targetArticleId ?? "missing"}`,
+      );
+  }
+  return errors;
+}
+
+export function validateRegulatoryUsages(usages, sources) {
+  const errors = [];
+  const sourceIds = new Map(sources.map((source) => [source.id, source]));
+  for (const usage of usages) {
+    const source = sourceIds.get(usage.sourceId);
+    if (!source) {
+      errors.push(
+        `regulatory usage source missing: ${usage.sourceId ?? "missing"}`,
+      );
+      continue;
+    }
+    if (usage.jurisdiction && usage.jurisdiction !== source.jurisdiction) {
+      errors.push(`regulatory usage jurisdiction mismatch: ${usage.sourceId}`);
+    }
   }
   return errors;
 }

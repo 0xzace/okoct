@@ -7,8 +7,10 @@ import {
   validateKeywordRecords,
   validateMarketRecord,
   validateRegulatoryRecords,
+  validateRegulatoryUsages,
   validateSerpRecords,
   validateTerminologyRecords,
+  validateTranslationReviews,
 } from "./validate.mjs";
 import { renderEvidenceReport } from "./report.mjs";
 
@@ -120,6 +122,8 @@ async function run() {
     const records = await readJson(
       "editorial/translation-reviews/records.json",
     );
+    const reviewErrors = validateTranslationReviews(records);
+    if (reviewErrors.length > 0) return fail(reviewErrors.join("; "));
     const approved = records.filter(
       (record) => record.status === "approved",
     ).length;
@@ -148,12 +152,20 @@ async function run() {
     const regulatory = await readJson(
       "editorial/regulatory-research/sources.json",
     );
+    const translationReviews = await readJson(
+      "editorial/translation-reviews/records.json",
+    );
+    const regulatoryUsages = await readJson(
+      "seo-lab/localization/regulatory-usage.json",
+    );
     const errors = [
       ...validateMarketRecord(market),
       ...validateKeywordRecords(keywords),
       ...validateKeywordRecords(researched.records),
       ...validateTerminologyRecords(terminology),
       ...validateRegulatoryRecords(regulatory),
+      ...validateTranslationReviews(translationReviews),
+      ...validateRegulatoryUsages(regulatoryUsages, regulatory),
     ];
     if (errors.length > 0) return fail(errors.join("; "));
     output({
@@ -163,6 +175,7 @@ async function run() {
       researchedKeywords: researched.records.length,
       terminology: terminology.length,
       regulatorySources: regulatory.length,
+      translationReviews: translationReviews.length,
     });
     return;
   }
@@ -178,6 +191,11 @@ async function run() {
     const regulatoryUsages = await readJson(
       "seo-lab/localization/regulatory-usage.json",
     );
+    const usageErrors = [
+      ...validateTranslationReviews(translationReviews),
+      ...validateRegulatoryUsages(regulatoryUsages, regulatorySources),
+    ];
+    if (usageErrors.length > 0) return fail(usageErrors.join("; "));
     const regulatoryById = new Map(
       regulatorySources.map((source) => [source.id, source]),
     );
@@ -188,8 +206,8 @@ async function run() {
         pages: crawl.pages,
         translations: translationReviews,
         regulatoryReferences: regulatoryUsages.map((usage) => ({
-          ...regulatoryById.get(usage.sourceId),
           ...usage,
+          ...regulatoryById.get(usage.sourceId),
         })),
       }),
     };

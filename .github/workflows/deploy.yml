@@ -61,7 +61,7 @@ jobs:
 
       - name: Build static site for manual deployment
         if: github.event_name == 'workflow_dispatch'
-        run: pnpm verify && pnpm artifact:package
+        run: pnpm verify && pnpm seo:compare && pnpm artifact:package
 
       - name: Download verified CI artifact
         if: github.event_name == 'workflow_run'

@@ -136,6 +136,14 @@ export function validateResearchRecord(value: unknown): ValidationIssue[] {
   ) {
     errors.push(issue("RESEARCH_DATE_REQUIRED", "Research date is required."));
   }
+  if (!source || !Array.isArray(source.limitations)) {
+    errors.push(
+      issue(
+        "RESEARCH_LIMITATIONS_REQUIRED",
+        "Research limitations are required.",
+      ),
+    );
+  }
 
   const metrics = isRecord(record.metrics) ? record.metrics : undefined;
   for (const field of ["searchVolume", "keywordDifficulty", "cpc"] as const) {
@@ -156,7 +164,7 @@ function fromRow(row: Record<string, string>): KeywordResearchRecord {
     keyword: row.keyword ?? "",
     locale: row.locale as KeywordResearchRecord["locale"],
     market: row.market as "TH",
-    searchEngine: "google",
+    searchEngine: row.searchEngine as "google",
     intent: (row.intent || "") as KeywordResearchRecord["intent"],
     evidenceState: (row.evidenceState ||
       "") as KeywordResearchRecord["evidenceState"],
@@ -169,7 +177,7 @@ function fromRow(row: Record<string, string>): KeywordResearchRecord {
       sourceUrl: row.sourceUrl || null,
       limitations: row.limitations
         ? row.limitations.split("|").filter(Boolean)
-        : [],
+        : null,
     },
     metrics: {
       searchVolume: parseNullableNumber(row.searchVolume),

@@ -48,8 +48,8 @@ describe("international research import", () => {
 
   it("imports CSV records and supports quoted keywords", () => {
     const csv = [
-      "id,keyword,locale,market,provider,dataset,method,evidenceState,researchedAt,limitations,searchVolume,keywordDifficulty,cpc",
-      'KW-TH-000002,"GLP-1 คืออะไร",th,TH,manual,"V0.5 import","manual import",pending,2026-11-27,"candidate record",,,',
+      "id,keyword,locale,market,searchEngine,provider,dataset,method,evidenceState,researchedAt,limitations,searchVolume,keywordDifficulty,cpc",
+      'KW-TH-000002,"GLP-1 คืออะไร",th,TH,google,manual,"V0.5 import","manual import",pending,2026-11-27,"candidate record",,,',
     ].join("\n");
 
     const result = parseKeywordImport(csv, "csv");
@@ -61,6 +61,26 @@ describe("international research import", () => {
       evidenceState: "pending",
       metrics: { searchVolume: null, keywordDifficulty: null, cpc: null },
     });
+  });
+
+  it("rejects CSV rows that omit provenance instead of inventing defaults", () => {
+    const csv = [
+      "id,keyword,locale,market",
+      'KW-TH-000003,"GLP-1 คืออะไร",th,TH',
+    ].join("\n");
+
+    const result = parseKeywordImport(csv, "csv");
+
+    expect(result.issues.map((issue) => issue.code)).toEqual(
+      expect.arrayContaining([
+        "RESEARCH_SEARCH_ENGINE_INVALID",
+        "RESEARCH_PROVIDER_UNSUPPORTED",
+        "RESEARCH_DATASET_REQUIRED",
+        "RESEARCH_METHOD_REQUIRED",
+        "RESEARCH_DATE_REQUIRED",
+        "RESEARCH_LIMITATIONS_REQUIRED",
+      ]),
+    );
   });
 
   it("rejects duplicates, market mismatch, unsupported providers, and invalid metrics", () => {

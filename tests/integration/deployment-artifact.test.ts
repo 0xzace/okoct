@@ -139,4 +139,27 @@ describe("deployment artifact contract", () => {
       "manifest path escapes artifact root: ../outside",
     );
   });
+
+  it("rejects a manifest without an explicit file list", async () => {
+    const root = await mkdtemp(
+      join(tmpdir(), "okoct-artifact-empty-manifest-"),
+    );
+    const dist = await createDist(root);
+    const output = join(root, "artifact");
+    await packageArtifact({ dist, output });
+    await writeFile(
+      join(output, "manifest.json"),
+      JSON.stringify({ artifactVersion: "1" }),
+    );
+
+    const result = await validateArtifact({ artifact: output });
+
+    expect(result.passed).toBe(false);
+    expect(result.errors).toEqual(
+      expect.arrayContaining([
+        "artifact manifest entries are required",
+        "artifact manifest files are required",
+      ]),
+    );
+  });
 });

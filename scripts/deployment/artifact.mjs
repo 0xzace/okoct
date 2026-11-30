@@ -129,6 +129,12 @@ async function readManifest(artifact, errors) {
         `unsupported artifact version: ${manifest.artifactVersion}`,
       );
     }
+    if (!Array.isArray(manifest.entries) || manifest.entries.length === 0) {
+      addError(errors, "artifact manifest entries are required");
+    }
+    if (!Array.isArray(manifest.files) || manifest.files.length === 0) {
+      addError(errors, "artifact manifest files are required");
+    }
     return manifest;
   } catch {
     addError(errors, "invalid artifact manifest: manifest.json");

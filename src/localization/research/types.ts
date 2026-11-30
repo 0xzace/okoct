@@ -23,7 +23,7 @@ export type ResearchSource = {
   method: string;
   researchedAt: string;
   sourceUrl: string | null;
-  limitations: readonly string[];
+  limitations: readonly string[] | null;
 };
 
 export type ResearchMetrics = {
@@ -52,6 +52,7 @@ export type KeywordResearchRecord = {
 export type SerpResearchRecord = {
   id: string;
   keywordId: string;
+  keyword: string;
   market: "TH";
   locale: Locale;
   searchEngine: "google";
