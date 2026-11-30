@@ -71,9 +71,16 @@ async function run() {
     const researched = await readJson(
       "seo-lab/keywords/th/researched-2026-11-27.json",
     );
+    const serp = await readJson("seo-lab/serp/researched-2026-11-27.json");
+    const serpRecords = serp.records.map((record) => ({
+      ...record,
+      market: record.market ?? serp.market,
+      locale: record.locale ?? serp.locale,
+    }));
     const errors = [
       ...validateKeywordRecords(records),
       ...validateKeywordRecords(researched.records),
+      ...validateSerpRecords(serpRecords),
     ];
     if (errors.length > 0) return fail(errors.join("; "));
     const byState = Object.groupBy(records, (record) => record.evidenceState);
@@ -164,10 +171,17 @@ async function run() {
     const regulatoryUsages = await readJson(
       "seo-lab/localization/regulatory-usage.json",
     );
+    const serp = await readJson("seo-lab/serp/researched-2026-11-27.json");
+    const serpRecords = serp.records.map((record) => ({
+      ...record,
+      market: record.market ?? serp.market,
+      locale: record.locale ?? serp.locale,
+    }));
     const errors = [
       ...validateMarketRecord(market),
       ...validateKeywordRecords(keywords),
       ...validateKeywordRecords(researched.records),
+      ...validateSerpRecords(serpRecords),
       ...validateTerminologyRecords(terminology),
       ...validateRegulatoryRecords(regulatory),
       ...validateTranslationReviews(translationReviews, currentRevisions),
@@ -179,6 +193,7 @@ async function run() {
       market: market.id,
       keywords: keywords.length,
       researchedKeywords: researched.records.length,
+      serpRecords: serpRecords.length,
       terminology: terminology.length,
       regulatorySources: regulatory.length,
       translationReviews: translationReviews.length,
@@ -258,6 +273,13 @@ async function run() {
 
   if (command === "serp:report") {
     const report = await readJson("seo-lab/serp/researched-2026-11-27.json");
+    const serpRecords = report.records.map((record) => ({
+      ...record,
+      market: record.market ?? report.market,
+      locale: record.locale ?? report.locale,
+    }));
+    const serpErrors = validateSerpRecords(serpRecords);
+    if (serpErrors.length > 0) return fail(serpErrors.join("; "));
     const verified = report.records.filter(
       (record) => record.evidenceState === "verified",
     ).length;

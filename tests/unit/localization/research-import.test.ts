@@ -105,9 +105,14 @@ describe("international research import", () => {
       'id,keyword\nKW-TH-000006,"GLP-1',
       "csv",
     );
+    const unexpectedQuote = parseKeywordImport(
+      'id,keyword\nKW-TH-000007,a"b"',
+      "csv",
+    );
 
     expect(extraColumn.issues[0]?.code).toBe("RESEARCH_IMPORT_INVALID");
     expect(unterminated.issues[0]?.code).toBe("RESEARCH_IMPORT_INVALID");
+    expect(unexpectedQuote.issues[0]?.code).toBe("RESEARCH_IMPORT_INVALID");
   });
 
   it("rejects duplicates, market mismatch, unsupported providers, and invalid metrics", () => {

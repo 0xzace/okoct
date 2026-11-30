@@ -44,8 +44,14 @@ jobs:
           set -euo pipefail
           actual_sha="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.head_sha')"
           conclusion="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.conclusion')"
+          workflow_name="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.name')"
+          event_name="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.event')"
+          head_branch="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.head_branch')"
           test "$actual_sha" = "$EXPECTED_SHA"
           test "$conclusion" = "success"
+          test "$workflow_name" = "CI"
+          test "$event_name" = "push"
+          test "$head_branch" = "main"
 
       - name: Download verified CI artifact
         uses: actions/download-artifact@v4

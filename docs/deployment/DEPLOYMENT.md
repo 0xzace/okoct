@@ -1,6 +1,6 @@
 # 部署说明
 
-状态：2026-11-27 已完成 okoct.com 的基础生产部署、DNS 指向和 TLS 配置；Cloudflare、Search Console 及正式内容发布仍为 Pending。
+状态：本文保留 2026-11-27 的历史部署记录；V0.5 本次未执行生产 SSH、DNS、TLS、Cloudflare 或正式内容发布，当前生产发布授权和线上复验仍为 Pending。
 
 ## 本地静态构建
 
