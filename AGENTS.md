@@ -59,7 +59,7 @@ Tools
 Sub-Agent Requirements
 
 - Sub-agents must use the GPT-5.6 Luna model.
-- Sub-agent reasoning effort must not exceed High.
+- Sub-agent reasoning effort must not exceed Medium.
 
 --- project-doc ---
 
