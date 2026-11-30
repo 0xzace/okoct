@@ -77,7 +77,9 @@ async function copyReports(reports, output) {
   await mkdir(reportsDirectory, { recursive: true });
 
   for (const report of reports) {
-    if (!(await exists(report))) continue;
+    if (!(await exists(report))) {
+      throw new Error(`missing configured report input: ${report}`);
+    }
     const reportStat = await stat(report);
     if (reportStat.isDirectory()) {
       await cp(report, reportsDirectory, { recursive: true });
@@ -167,6 +169,25 @@ async function validateManifestEntries(artifact, manifest, errors) {
     : [];
   if (JSON.stringify(entryPaths) !== JSON.stringify(listedPaths)) {
     addError(errors, "manifest files list does not match manifest entries");
+  }
+
+  const uniquePaths = new Set();
+  for (const entry of manifest.entries) {
+    if (
+      !entry ||
+      typeof entry.path !== "string" ||
+      !Number.isInteger(entry.bytes) ||
+      entry.bytes < 0 ||
+      typeof entry.sha256 !== "string" ||
+      !/^[a-f0-9]{64}$/.test(entry.sha256)
+    ) {
+      addError(errors, "artifact manifest entry is malformed");
+      continue;
+    }
+    if (uniquePaths.has(entry.path)) {
+      addError(errors, `duplicate manifest path: ${entry.path}`);
+    }
+    uniquePaths.add(entry.path);
   }
 
   for (const entry of manifest.entries) {

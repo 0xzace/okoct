@@ -162,4 +162,17 @@ describe("deployment artifact contract", () => {
       ]),
     );
   });
+
+  it("rejects a missing configured report input", async () => {
+    const root = await mkdtemp(join(tmpdir(), "okoct-artifact-report-"));
+    const dist = await createDist(root);
+
+    await expect(
+      packageArtifact({
+        dist,
+        output: join(root, "artifact"),
+        reports: [join(root, "missing-report.json")],
+      }),
+    ).rejects.toThrow("missing configured report input");
+  });
 });

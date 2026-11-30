@@ -199,12 +199,28 @@ async function run() {
     const regulatoryById = new Map(
       regulatorySources.map((source) => [source.id, source]),
     );
+    const auditTranslations = translationReviews.map((record) => ({
+      sourceArticleId: record.sourceArticleId,
+      targetArticleId: record.targetArticleId,
+      sourceRevision: record.sourceRevision,
+      targetRevision: record.targetRevision,
+      sourceContentHash: record.contentHash,
+      targetPublished: record.status === "approved",
+      review: {
+        sourceRevision: record.sourceRevision,
+        targetRevision: record.targetRevision,
+        contentHash: record.contentHash,
+        reviewerId: record.reviewerId,
+        reviewScope: record.reviewScope,
+        reviewDate: record.reviewDate,
+      },
+    }));
     const report = {
       evidenceState: "verified",
       source: "local static dist",
       issues: analyzeInternational({
         pages: crawl.pages,
-        translations: translationReviews,
+        translations: auditTranslations,
         regulatoryReferences: regulatoryUsages.map((usage) => ({
           ...usage,
           ...regulatoryById.get(usage.sourceId),

@@ -1,9 +1,6 @@
 name: Deploy
 
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -16,11 +13,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: >-
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'workflow_run' &&
-      github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.conclusion == 'success')
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -29,74 +22,36 @@ jobs:
 
     steps:
       - name: Checkout source for manual deployment
-        if: github.event_name == 'workflow_dispatch'
         uses: actions/checkout@v4
-
-      - name: Checkout source for CI artifact validation
-        if: github.event_name == 'workflow_run'
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: Setup pnpm for manual deployment
-        if: github.event_name == 'workflow_dispatch'
         uses: pnpm/action-setup@v4
         with:
           version: 10.24.0
 
       - name: Setup Node.js for manual deployment
-        if: github.event_name == 'workflow_dispatch'
         uses: actions/setup-node@v4
         with:
           node-version: 24.22.3
           cache: pnpm
 
       - name: Install dependencies for manual deployment
-        if: github.event_name == 'workflow_dispatch'
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright browser for manual deployment
-        if: github.event_name == 'workflow_dispatch'
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Build static site for manual deployment
-        if: github.event_name == 'workflow_dispatch'
         run: pnpm verify && pnpm seo:compare && pnpm artifact:package
 
-      - name: Download verified CI artifact
-        if: github.event_name == 'workflow_run'
-        uses: actions/download-artifact@v4
-        with:
-          name: okoct-release-${{ github.event.workflow_run.head_sha }}
-          path: ${{ runner.temp }}/okoct-release
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ github.event.workflow_run.id }}
-
       - name: Validate manual static artifact
-        if: github.event_name == 'workflow_dispatch'
         run: node scripts/deployment/artifact.mjs validate --artifact .artifacts/okoct-release
 
-      - name: Validate downloaded CI artifact
-        if: github.event_name == 'workflow_run'
-        run: node scripts/deployment/artifact.mjs validate --artifact "${{ runner.temp }}/okoct-release"
-
-      - name: Select validated artifact root
-        id: artifact
-        env:
-          CI_ARTIFACT: ${{ runner.temp }}/okoct-release
-        run: |
-          set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then
-            echo "root=$CI_ARTIFACT" >> "$GITHUB_OUTPUT"
-          else
-            echo "root=.artifacts/okoct-release" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Validate selected static artifact
-        run: test -f "${{ steps.artifact.outputs.root }}/dist/index.html" && test -f "${{ steps.artifact.outputs.root }}/dist/robots.txt" && test -f "${{ steps.artifact.outputs.root }}/dist/sitemap.xml"
+        run: test -f .artifacts/okoct-release/dist/index.html && test -f .artifacts/okoct-release/dist/robots.txt && test -f .artifacts/okoct-release/dist/sitemap.xml
 
       - name: Package static artifact
-        run: tar -C "${{ steps.artifact.outputs.root }}/dist" -czf "$RUNNER_TEMP/okoct-dist.tar.gz" .
+        run: tar -C .artifacts/okoct-release/dist -czf "$RUNNER_TEMP/okoct-dist.tar.gz" .
 
       - name: Configure deployment SSH
         env:

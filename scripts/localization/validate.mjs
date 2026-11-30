@@ -76,6 +76,11 @@ export function validateKeywordRecords(records) {
       errors.push(`keyword limitations missing: ${record.id}`);
 
     const metrics = record.metrics;
+    for (const field of ["searchVolume", "keywordDifficulty", "cpc"]) {
+      if (!metrics || !Object.hasOwn(metrics, field)) {
+        errors.push(`keyword metric missing ${field}: ${record.id}`);
+      }
+    }
     for (const field of [
       "searchVolume",
       "keywordDifficulty",
@@ -148,7 +153,7 @@ function csvKeywordRecords(input) {
     keyword: row.keyword ?? "",
     locale: row.locale ?? "",
     market: row.market ?? "",
-    searchEngine: "google",
+    searchEngine: row.searchEngine || "",
     intent: row.intent || "",
     evidenceState: row.evidenceState || "",
     topicId: row.topicId || null,
@@ -338,7 +343,7 @@ export function validateRegulatoryUsages(usages, sources) {
       );
       continue;
     }
-    if (usage.jurisdiction && usage.jurisdiction !== source.jurisdiction) {
+    if (!usage.jurisdiction || usage.jurisdiction !== source.jurisdiction) {
       errors.push(`regulatory usage jurisdiction mismatch: ${usage.sourceId}`);
     }
   }
