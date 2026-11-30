@@ -353,7 +353,15 @@ async function run() {
     }
     if (!Array.isArray(serpRecords))
       return fail("SERP import must be an array");
-    const serpErrors = validateSerpRecords(serpRecords);
+    const seedKeywords = await loadKeywordSeeds();
+    const researchedKeywords = await readJson(
+      "seo-lab/keywords/th/researched-2026-11-27.json",
+    );
+    const keywordIds = new Set([
+      ...seedKeywords.map((record) => record.id),
+      ...researchedKeywords.records.map((record) => record.id),
+    ]);
+    const serpErrors = validateSerpRecords(serpRecords, keywordIds);
     if (serpErrors.length > 0) return fail(serpErrors.join("; "));
     output({
       ok: true,

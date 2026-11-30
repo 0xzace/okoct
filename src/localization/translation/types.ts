@@ -13,4 +13,5 @@ export type TranslationReviewRecord = {
   reviewerId: string | null;
   reviewScope: readonly string[];
   reviewDate: string;
+  status?: "pending" | "approved" | "invalidated" | "withdrawn";
 };

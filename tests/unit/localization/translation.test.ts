@@ -47,4 +47,19 @@ describe("translation review revisions", () => {
       ]),
     );
   });
+
+  it("returns validation issues for malformed review scope and date", () => {
+    const issues = validateTranslationRevision(
+      { ...review, reviewScope: undefined as never, reviewDate: "not-a-date" },
+      source,
+      target,
+    );
+
+    expect(issues.map((issue) => issue.code)).toEqual(
+      expect.arrayContaining([
+        "TRANSLATION_REVIEW_SCOPE_REQUIRED",
+        "TRANSLATION_REVIEW_DATE_REQUIRED",
+      ]),
+    );
+  });
 });

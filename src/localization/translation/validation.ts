@@ -12,6 +12,15 @@ export function validateTranslationRevision(
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
 
+  if (!review || typeof review !== "object") {
+    return [
+      issue(
+        "TRANSLATION_REVIEW_INVALID",
+        "Translation review must be an object.",
+      ),
+    ];
+  }
+
   if (
     review.sourceArticleId !== source.id ||
     review.sourceRevision !== source.revision
@@ -50,7 +59,7 @@ export function validateTranslationRevision(
       ),
     );
   }
-  if (review.reviewScope.length === 0) {
+  if (!Array.isArray(review.reviewScope) || review.reviewScope.length === 0) {
     issues.push(
       issue(
         "TRANSLATION_REVIEW_SCOPE_REQUIRED",
@@ -58,11 +67,22 @@ export function validateTranslationRevision(
       ),
     );
   }
-  if (!review.reviewDate) {
+  if (!review.reviewDate || Number.isNaN(Date.parse(review.reviewDate))) {
     issues.push(
       issue(
         "TRANSLATION_REVIEW_DATE_REQUIRED",
         "Translation review date is required.",
+      ),
+    );
+  }
+  if (
+    review.status &&
+    !["pending", "approved", "invalidated", "withdrawn"].includes(review.status)
+  ) {
+    issues.push(
+      issue(
+        "TRANSLATION_REVIEW_STATUS_INVALID",
+        "Translation review status is unsupported.",
       ),
     );
   }
