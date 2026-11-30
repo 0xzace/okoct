@@ -494,7 +494,7 @@ const DICTIONARIES: Record<Locale, SiteDictionary> = {
     search: {
       title: "搜索知识",
       description:
-        "搜索 OKOCT Health 已发布的页面、健康知识、来源说明和编辑边界；搜索功能仅用于站内查找，不提供个体化医疗建议。",
+        "搜索 OKOCT Health 已发布的页面、健康知识、来源说明和编辑边界；搜索功能仅用于站内查找，不提供个体化医疗建议或诊断。",
       label: "搜索 OKOCT Health",
       placeholder: "输入搜索词",
       submit: "搜索",
