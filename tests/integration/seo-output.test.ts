@@ -25,6 +25,13 @@ function expectMetadata(
   expect(html).toContain(`hreflang="${language}"`);
 }
 
+function readMetaDescription(html: string): string {
+  const match = html.match(/<meta name="description" content="([^"]+)"/);
+
+  expect(match).not.toBeNull();
+  return match?.[1] ?? "";
+}
+
 describe("generated SEO output", () => {
   it("contains only the expected public page set", () => {
     for (const page of [
@@ -77,6 +84,45 @@ describe("generated SEO output", () => {
     expect(homepage).not.toContain("Sources should be traceable");
     expect(homepage).toContain("General knowledge is not personal care");
     expect(homepage).toContain("Careful reading starts at the source");
+  });
+
+  it("keeps the language gateway useful without exposing medical claims", () => {
+    const gateway = readOutput("index.html");
+
+    expect(gateway).toContain("What you can expect");
+    expect(gateway).toContain("How to read this site safely");
+    expect(gateway).toContain(
+      "does not provide diagnosis, treatment, or medicine sales",
+    );
+  });
+
+  it("gives the about and safety pages substantive localized sections", () => {
+    const about = readOutput("en/about/index.html");
+    const safety = readOutput("en/safety/index.html");
+
+    expect(about).toContain("How our content is prepared");
+    expect(about).toContain("What OKOCT Health does not provide");
+    expect(safety).toContain("What this website does not do");
+    expect(safety).toContain("How to use health information responsibly");
+  });
+
+  it("keeps indexable localized descriptions specific and within the configured range", () => {
+    for (const page of [
+      "index.html",
+      "th/index.html",
+      "en/index.html",
+      "zh/index.html",
+      "th/about/index.html",
+      "en/about/index.html",
+      "zh/about/index.html",
+      "th/safety/index.html",
+      "en/safety/index.html",
+    ]) {
+      const description = readMetaDescription(readOutput(page));
+
+      expect(description.length).toBeGreaterThanOrEqual(70);
+      expect(description.length).toBeLessThanOrEqual(160);
+    }
   });
 
   it("keeps the not-found page out of search indexes", () => {

@@ -31,5 +31,16 @@ const homePath = getLocalizedPath("home", locale);
     <aside class="rounded-2xl border border-brand bg-accent p-6 text-ink" aria-label="Safety notice">
       <p class="font-semibold">{dictionary.safety.warning}</p>
     </aside>
+    {dictionary.safety.sections.map((section) => (
+      <section aria-labelledby={`safety-${section.title}`}>
+        <h2 class="text-2xl font-bold tracking-tight text-ink" id={`safety-${section.title}`}>{section.title}</h2>
+        {section.paragraphs.map((paragraph) => <p class="mt-4 leading-7 text-ink-muted">{paragraph}</p>)}
+        {section.items && (
+          <ul class="mt-4 list-disc space-y-2 pl-6 leading-7 text-ink-muted">
+            {section.items.map((item) => <li>{item}</li>)}
+          </ul>
+        )}
+      </section>
+    ))}
   </article>
 </BaseLayout>

@@ -5,6 +5,12 @@ export type TopicCardCopy = {
   text: string;
 };
 
+export type EditorialSectionCopy = {
+  title: string;
+  paragraphs: string[];
+  items?: string[];
+};
+
 export type SiteDictionary = {
   languageName: string;
   languageSwitcherLabel: string;
@@ -89,12 +95,14 @@ export type SiteDictionary = {
     title: string;
     description: string;
     body: string;
+    sections: EditorialSectionCopy[];
   };
   safety: {
     title: string;
     description: string;
     body: string;
     warning: string;
+    sections: EditorialSectionCopy[];
   };
   footer: {
     disclaimer: string;
@@ -131,7 +139,7 @@ const DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: "ความรู้สุขภาพอิสระสำหรับประเทศไทย",
       title: "เข้าใจวิทยาศาสตร์ของการจัดการน้ำหนัก",
       description:
-        "OKOCT Health กำลังเตรียมความรู้สุขภาพเกี่ยวกับ GLP-1 การฉีดยาลดน้ำหนัก ความปลอดภัยของยา และการจัดการน้ำหนักในประเทศไทย เนื้อหาที่ผ่านการทบทวนจะเผยแพร่หลังการตรวจสอบโดยมนุษย์",
+        "ความรู้สุขภาพอิสระสำหรับประเทศไทยเกี่ยวกับ GLP-1 การจัดการน้ำหนัก และความปลอดภัยของยา พร้อมการทบทวนโดยมนุษย์ก่อนเผยแพร่",
       exploreLabel: "สำรวจความรู้",
       secondaryLabel: "อ่านหลักการของเรา",
       searchLabel: "ค้นหาความรู้",
@@ -186,7 +194,8 @@ const DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     search: {
       title: "ค้นหาความรู้",
-      description: "ค้นหาหน้าเว็บและความรู้สุขภาพที่เผยแพร่โดย OKOCT Health",
+      description:
+        "ค้นหาหน้าเว็บและความรู้สุขภาพที่เผยแพร่โดย OKOCT Health พร้อมอ่านแหล่งข้อมูลและหลักการบรรณาธิการของแต่ละหน้า",
       label: "ค้นหาใน OKOCT Health",
       placeholder: "พิมพ์คำค้น",
       submit: "ค้นหา",
@@ -198,15 +207,54 @@ const DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     about: {
       title: "เกี่ยวกับ OKOCT Health",
-      description: "ขอบเขตและหลักการของเว็บไซต์ความรู้สุขภาพอิสระ OKOCT Health",
+      description:
+        "ทำความรู้จักขอบเขต แหล่งข้อมูล กระบวนการทบทวน และหลักการของเว็บไซต์ความรู้สุขภาพอิสระ OKOCT Health",
       body: "OKOCT Health เป็นเว็บไซต์ความรู้สุขภาพอิสระที่ไม่ใช่เชิงพาณิชย์ ข้อมูลทุกชิ้นต้องมีแหล่งอ้างอิงที่ตรวจสอบได้และผ่านการทบทวนที่เหมาะสมก่อนเผยแพร่",
+      sections: [
+        {
+          title: "เราเตรียมเนื้อหาอย่างไร",
+          paragraphs: [
+            "เราเริ่มจากคำถามที่ชัดเจน รวบรวมแหล่งข้อมูลที่ตรวจสอบได้ และอธิบายบริบทกับข้อจำกัดของหลักฐานอย่างตรงไปตรงมา",
+            "เนื้อหาที่เผยแพร่ต้องผ่านการตรวจสอบข้อเท็จจริง การทบทวนด้านการแพทย์ การปฏิบัติตามข้อกำหนด และการทบทวนภาษาให้เหมาะกับผู้อ่านแต่ละภาษา",
+          ],
+        },
+        {
+          title: "สิ่งที่ OKOCT Health ไม่ได้ให้บริการ",
+          paragraphs: ["เราให้ความรู้ทั่วไปเพื่อการศึกษา ไม่ใช่บริการดูแลสุขภาพเฉพาะบุคคล"],
+          items: [
+            "ไม่วินิจฉัยโรคหรือออกคำแนะนำการรักษา",
+            "ไม่ให้คำแนะนำขนาดยาและไม่ออกใบสั่งยา",
+            "ไม่จำหน่ายยา ไม่รับจัดหา และไม่เก็บข้อมูลสุขภาพที่ละเอียดอ่อน",
+          ],
+        },
+      ],
     },
     safety: {
       title: "ขอบเขตความปลอดภัยและการปฏิบัติตามข้อกำหนด",
       description:
-        "ข้อจำกัดด้านความปลอดภัย การแพทย์ และความเป็นส่วนตัวของ OKOCT Health",
+        "อ่านขอบเขตด้านความปลอดภัย การแพทย์ ความเป็นส่วนตัว และบริการที่ OKOCT Health ไม่ได้ให้บริการ",
       body: "เว็บไซต์นี้ไม่วินิจฉัยโรค ไม่ให้คำแนะนำการรักษาหรือขนาดยา ไม่จำหน่ายยา และไม่เก็บข้อมูลสุขภาพที่ละเอียดอ่อน",
       warning: "ข้อมูลทั่วไปไม่สามารถแทนที่การประเมินจากผู้เชี่ยวชาญด้านสุขภาพได้",
+      sections: [
+        {
+          title: "เว็บไซต์นี้ไม่ทำอะไรบ้าง",
+          paragraphs: [
+            "OKOCT Health ไม่ใช่โรงพยาบาล คลินิก ร้านขายยา หรือบริการให้คำปรึกษาทางการแพทย์ และไม่ได้เชื่อมต่อผู้อ่านกับการสั่งซื้อหรือการจัดหายา",
+          ],
+          items: [
+            "ไม่วินิจฉัยโรคหรือประเมินอาการเฉพาะบุคคล",
+            "ไม่แนะนำการรักษาเฉพาะบุคคลหรือขนาดยา",
+            "ไม่รับข้อมูลประวัติการรักษา การใช้ยา หรือข้อมูลสุขภาพที่ละเอียดอ่อน",
+          ],
+        },
+        {
+          title: "ใช้ข้อมูลสุขภาพอย่างรับผิดชอบ",
+          paragraphs: [
+            "อ่านเนื้อหาเพื่อทำความเข้าใจแนวคิดทั่วไป ตรวจสอบแหล่งอ้างอิงและสถานะการทบทวน และปรึกษาผู้เชี่ยวชาญด้านสุขภาพเมื่อจำเป็น",
+            "หากข้อมูลในหน้าใดไม่ชัดเจนหรือไม่ตรงกับบริบทของคุณ อย่าใช้ข้อมูลนั้นแทนการประเมินจากผู้เชี่ยวชาญ",
+          ],
+        },
+      ],
     },
     footer: {
       disclaimer: "เนื้อหานี้มีไว้เพื่อการศึกษาเท่านั้น",
@@ -241,7 +289,7 @@ const DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: "Independent health knowledge for Thailand",
       title: "Understand the science of weight management",
       description:
-        "OKOCT Health is preparing independent health knowledge about GLP-1, weight loss injections, medication safety, and weight management in Thailand. Reviewed articles will be published only after human review.",
+        "Independent health knowledge for Thailand about GLP-1, weight management, and medication safety, published after human review.",
       exploreLabel: "Explore knowledge",
       secondaryLabel: "Read our standards",
       searchLabel: "Search knowledge",
@@ -300,7 +348,7 @@ const DICTIONARIES: Record<Locale, SiteDictionary> = {
     search: {
       title: "Search knowledge",
       description:
-        "Search pages and health knowledge published by OKOCT Health.",
+        "Search published OKOCT Health pages and health knowledge, including source notes and editorial boundaries.",
       label: "Search OKOCT Health",
       placeholder: "Type a search term",
       submit: "Search",
@@ -313,16 +361,56 @@ const DICTIONARIES: Record<Locale, SiteDictionary> = {
     about: {
       title: "About OKOCT Health",
       description:
-        "The scope and principles of the independent OKOCT Health knowledge website.",
+        "Learn about OKOCT Health’s scope, sources, review process, privacy boundaries, and independent editorial principles.",
       body: "OKOCT Health is an independent, non-commercial health knowledge website. Every future article must have verifiable references and appropriate human review before publication.",
+      sections: [
+        {
+          title: "How our content is prepared",
+          paragraphs: [
+            "We begin with a clear question, use traceable sources, and explain the context and limits of the available evidence.",
+            "Any future article must pass fact-checking, medical review, compliance review, and language review before it can be published.",
+          ],
+        },
+        {
+          title: "What OKOCT Health does not provide",
+          paragraphs: [
+            "We provide general education for reading and discussion, not individualized healthcare.",
+          ],
+          items: [
+            "Diagnosis or personal treatment recommendations",
+            "Dosage advice or prescription services",
+            "Medicine sales, procurement, or sensitive health-data collection",
+          ],
+        },
+      ],
     },
     safety: {
       title: "Safety and compliance boundaries",
       description:
-        "The medical safety, privacy, and product boundaries of OKOCT Health.",
+        "Read OKOCT Health’s medical, privacy, and service boundaries, including what this educational website does not provide.",
       body: "This website does not diagnose conditions, provide treatment or dosage recommendations, sell medicines, or collect sensitive health information.",
       warning:
         "General information cannot replace an assessment by a qualified health professional.",
+      sections: [
+        {
+          title: "What this website does not do",
+          paragraphs: [
+            "OKOCT Health is not a hospital, clinic, pharmacy, or medical consultation service. It does not connect readers to medicine purchasing or procurement.",
+          ],
+          items: [
+            "Diagnose conditions or assess an individual’s symptoms",
+            "Recommend individualized treatment or dosage",
+            "Collect medical histories, medication histories, or sensitive health information",
+          ],
+        },
+        {
+          title: "How to use health information responsibly",
+          paragraphs: [
+            "Use published pages to understand general concepts, check their sources and review status, and speak with a qualified health professional when needed.",
+            "If information does not fit your circumstances, do not use it as a substitute for professional assessment.",
+          ],
+        },
+      ],
     },
     footer: {
       disclaimer: "Educational information only",
@@ -405,7 +493,8 @@ const DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     search: {
       title: "搜索知识",
-      description: "搜索 OKOCT Health 已发布的页面和健康知识。",
+      description:
+        "搜索 OKOCT Health 已发布的页面、健康知识、来源说明和编辑边界；搜索功能仅用于站内查找，不提供个体化医疗建议。",
       label: "搜索 OKOCT Health",
       placeholder: "输入搜索词",
       submit: "搜索",
@@ -417,14 +506,56 @@ const DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     about: {
       title: "关于 OKOCT Health",
-      description: "独立 OKOCT Health 健康知识网站的范围和原则。",
+      description:
+        "了解 OKOCT Health 面向泰国读者的网站定位、内容来源、人工审核流程、翻译原则、隐私边界，以及不提供诊断、治疗建议或购药服务的范围。",
       body: "OKOCT Health 是独立、非商业的健康知识网站。未来每篇文章都必须具备可验证参考资料，并经过适当的人工审核后才能发布。",
+      sections: [
+        {
+          title: "我们如何准备内容",
+          paragraphs: [
+            "我们从清晰的问题出发，使用可追溯的资料，并说明证据的背景、限制和适用范围。",
+            "未来的文章只有在完成事实核查、医学审核、合规审核和语言审核后，才会进入发布流程。",
+          ],
+        },
+        {
+          title: "OKOCT Health 不提供什么",
+          paragraphs: [
+            "我们提供用于阅读和讨论的一般性健康教育，不提供个体化医疗服务。",
+          ],
+          items: [
+            "疾病诊断或个体化治疗建议",
+            "剂量建议或处方服务",
+            "药品销售、代购、药品采购以及敏感健康信息收集",
+          ],
+        },
+      ],
     },
     safety: {
       title: "安全与合规边界",
-      description: "OKOCT Health 的医疗安全、隐私和产品边界。",
+      description:
+        "了解 OKOCT Health 的医疗安全、隐私和服务边界，包括这个健康教育网站明确不提供的服务。",
       body: "本网站不进行疾病诊断，不提供治疗或剂量建议，不销售药品，也不收集敏感健康信息。",
       warning: "一般信息不能替代合格医疗专业人员的评估。",
+      sections: [
+        {
+          title: "本网站不做什么",
+          paragraphs: [
+            "OKOCT Health 不是医院、诊所、药房或医疗咨询服务，也不为读者提供购药或药品采购渠道。",
+          ],
+          items: [
+            "诊断疾病或评估个人症状",
+            "推荐个体化治疗或剂量",
+            "收集病史、用药史或其他敏感健康信息",
+          ],
+        },
+        {
+          title: "如何负责任地使用健康信息",
+          paragraphs: [
+            "请使用已发布页面了解一般概念，查看其来源和审核状态，并在需要时咨询合格的医疗专业人员。",
+            "如果内容不适合你的具体情况，不要用它替代专业评估。",
+          ],
+        },
+      ],
     },
     footer: { disclaimer: "仅供教育参考", status: "暂未发布正式医学内容" },
   },
