@@ -6,6 +6,8 @@ export type ArtifactEntry = {
 
 export type ArtifactManifest = {
   artifactVersion: string;
+  commitSha: string | null;
+  artifactName: string | null;
   files: string[];
   entries: ArtifactEntry[];
 };
@@ -23,6 +25,7 @@ export type PackageArtifactResult = {
 
 export type ValidateArtifactInput = {
   artifact: string;
+  expectedCommitSha?: string;
 };
 
 export type ValidateArtifactResult = {

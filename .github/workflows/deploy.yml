@@ -62,7 +62,7 @@ jobs:
           run-id: ${{ inputs.ci_run_id }}
 
       - name: Validate downloaded CI artifact
-        run: node scripts/deployment/artifact.mjs validate --artifact "${{ runner.temp }}/okoct-release"
+        run: node scripts/deployment/artifact.mjs validate --artifact "${{ runner.temp }}/okoct-release" --commit-sha "${{ inputs.commit_sha }}"
 
       - name: Validate selected static artifact
         run: test -f "${{ runner.temp }}/okoct-release/dist/index.html" && test -f "${{ runner.temp }}/okoct-release/dist/robots.txt" && test -f "${{ runner.temp }}/okoct-release/dist/sitemap.xml"

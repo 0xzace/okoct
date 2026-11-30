@@ -67,6 +67,10 @@ async function buildManifest(artifact) {
 
   return {
     artifactVersion: ARTIFACT_VERSION,
+    commitSha: process.env.GITHUB_SHA ?? null,
+    artifactName: process.env.GITHUB_SHA
+      ? `okoct-release-${process.env.GITHUB_SHA}`
+      : null,
     files: entries.map((entry) => entry.path),
     entries,
   };
@@ -237,11 +241,21 @@ async function validateStaticLeakage(artifact, errors) {
   }
 }
 
-/** 校验静态产物。 @param {{ artifact: string }} input */
-export async function validateArtifact({ artifact }) {
+/** 校验静态产物。 @param {{ artifact: string, expectedCommitSha?: string }} input */
+export async function validateArtifact({ artifact, expectedCommitSha }) {
   const artifactRoot = resolve(artifact);
   const errors = [];
   const manifest = await readManifest(artifactRoot, errors);
+  if (
+    manifest &&
+    expectedCommitSha &&
+    manifest.commitSha !== expectedCommitSha
+  ) {
+    addError(
+      errors,
+      `artifact commit mismatch: expected ${expectedCommitSha}, got ${manifest.commitSha ?? "null"}`,
+    );
+  }
   await validateRequiredFiles(artifactRoot, errors);
   await validateManifestEntries(artifactRoot, manifest, errors);
   await validateExactFileList(artifactRoot, manifest, errors);
@@ -282,6 +296,7 @@ async function main(argumentsList) {
   if (command === "validate") {
     const result = await validateArtifact({
       artifact: values.artifact ?? ".artifacts/okoct-release",
+      expectedCommitSha: values["commit-sha"] ?? "",
     });
     if (!result.passed) {
       for (const error of result.errors) console.error(`[artifact] ${error}`);
