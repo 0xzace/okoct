@@ -236,6 +236,7 @@ export function parseKeywordImport(input, format) {
   return { records, errors: validateKeywordRecords(records) };
 }
 
+/** 校验 SERP records。 @param {unknown[]} records @param {Set<string> | null} [keywordIds] @returns {string[]} */
 export function validateSerpRecords(records, keywordIds = null) {
   const errors = [];
   const ids = new Set();
