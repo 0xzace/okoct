@@ -259,6 +259,12 @@ For every task:
 9. Record evidence.
 10. Update task status.
 
+16. Subagent Model Constraint
+
+- All subagents used for this repository must use the `gpt-5.6-luna` model.
+- Do not dispatch subagents with a stronger, newer, or otherwise different model.
+- This constraint applies to implementation, review, research, and verification subagents.
+
 Do not mark a task as completed if required verification has not been performed.
 
 16. Task Status
