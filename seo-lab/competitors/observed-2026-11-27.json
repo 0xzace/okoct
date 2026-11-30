@@ -1,0 +1,57 @@
+{
+  "market": "TH",
+  "locale": "th",
+  "researchDate": "2026-11-27",
+  "provider": "openseo",
+  "evidenceState": "candidate",
+  "method": "Recurring domains and page types observed in the sampled Thailand Google SERPs",
+  "limitations": [
+    "These are SEO SERP observations, not confirmed business competitors.",
+    "No domain traffic, backlink, or medical-authority claim is inferred.",
+    "The sample contains five query records and is directional."
+  ],
+  "records": [
+    {
+      "domain": "bumrungrad.com",
+      "type": "hospital/publisher",
+      "queries": ["ยาฉีดลดน้ำหนัก"],
+      "observedPageType": "health information",
+      "bestObservedPosition": 1
+    },
+    {
+      "domain": "med.cmu.ac.th",
+      "type": "academic medical publisher",
+      "queries": ["ยาฉีดลดน้ำหนัก"],
+      "observedPageType": "health information",
+      "bestObservedPosition": 6
+    },
+    {
+      "domain": "samitivejhospitals.com",
+      "type": "hospital/publisher",
+      "queries": ["ยาฉีดลดน้ำหนัก"],
+      "observedPageType": "health information",
+      "bestObservedPosition": 4
+    },
+    {
+      "domain": "fda.moph.go.th",
+      "type": "regulator",
+      "queries": ["ผลข้างเคียงของปากกาลดน้ำหนัก"],
+      "observedPageType": "safety warning",
+      "bestObservedPosition": 9
+    },
+    {
+      "domain": "medi.co.th",
+      "type": "health publisher",
+      "queries": ["การควบคุมน้ำหนัก"],
+      "observedPageType": "general education",
+      "bestObservedPosition": 1
+    },
+    {
+      "domain": "vsquareclinic.com",
+      "type": "clinic/publisher",
+      "queries": ["ยาฉีดลดน้ำหนัก"],
+      "observedPageType": "commercial education",
+      "bestObservedPosition": 2
+    }
+  ]
+}

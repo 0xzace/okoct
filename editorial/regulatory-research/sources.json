@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SRC-TH-000001",
+    "publisher": "Thai FDA",
+    "url": "https://www.fda.moph.go.th/",
+    "jurisdiction": "Thailand",
+    "documentType": "official website",
+    "publicationDate": null,
+    "effectiveDate": null,
+    "accessDate": "2026-11-27",
+    "verificationStatus": "pending",
+    "applicableTopics": ["medicine safety", "Thailand regulation"]
+  },
+  {
+    "id": "SRC-TH-000002",
+    "publisher": "Thailand Ministry of Public Health",
+    "url": "https://www.moph.go.th/",
+    "jurisdiction": "Thailand",
+    "documentType": "official website",
+    "publicationDate": null,
+    "effectiveDate": null,
+    "accessDate": "2026-11-27",
+    "verificationStatus": "pending",
+    "applicableTopics": ["public health", "Thailand regulation"]
+  },
+  {
+    "id": "SRC-INT-000001",
+    "publisher": "World Health Organization",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+    "jurisdiction": "International",
+    "documentType": "fact sheet",
+    "publicationDate": null,
+    "effectiveDate": null,
+    "accessDate": "2026-11-27",
+    "verificationStatus": "pending",
+    "applicableTopics": ["obesity", "weight management"]
+  },
+  {
+    "id": "SRC-INT-000002",
+    "publisher": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41161683/",
+    "jurisdiction": "International",
+    "documentType": "bibliographic record",
+    "publicationDate": "2025-10-30",
+    "effectiveDate": null,
+    "accessDate": "2026-11-27",
+    "verificationStatus": "pending",
+    "applicableTopics": ["semaglutide", "obesity", "clinical evidence"]
+  },
+  {
+    "id": "SRC-INT-000003",
+    "publisher": "Cochrane Library",
+    "url": "https://www.cochranelibrary.com/",
+    "jurisdiction": "International",
+    "documentType": "systematic review library",
+    "publicationDate": null,
+    "effectiveDate": null,
+    "accessDate": "2026-11-27",
+    "verificationStatus": "pending",
+    "applicableTopics": ["clinical evidence", "weight management"]
+  },
+  {
+    "id": "SRC-INT-000004",
+    "publisher": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/",
+    "jurisdiction": "International",
+    "documentType": "clinical study registry",
+    "publicationDate": null,
+    "effectiveDate": null,
+    "accessDate": "2026-11-27",
+    "verificationStatus": "pending",
+    "applicableTopics": ["clinical research"]
+  }
+]

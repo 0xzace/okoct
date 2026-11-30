@@ -1,6 +1,6 @@
 # 部署说明
 
-状态：2026-11-27 已完成 okoct.com 的基础生产部署、DNS 指向和 TLS 配置；Cloudflare、Search Console 及正式内容发布仍为 Pending。
+状态：本文保留 2026-11-27 的历史部署记录；V0.5 本次未执行生产 SSH、DNS、TLS、Cloudflare 或正式内容发布，当前生产发布授权和线上复验仍为 Pending。
 
 ## 本地静态构建
 
@@ -27,9 +27,9 @@ docker run --rm -p 8080:80 okoct:0.1.0
 
 Let's Encrypt 证书覆盖 `okoct.com` 和 `www.okoct.com`，证书文件由 Certbot 管理；Certbot timer 已启用自动续期。部署证据见 [DNS/TLS 部署记录](../evidence/DNS-TLS-DEPLOYMENT-2026-11-27.md)。
 
-## GitHub Actions 自动部署
+## GitHub Actions 受控部署
 
-`.github/workflows/ci.yml` 在完整验证通过后上传静态构建 artifact；`.github/workflows/deploy.yml` 仅在 `main` 分支 CI 成功后自动部署，也支持 `main` 分支的手动触发。部署流程使用专用 SSH 私钥和固定的 `admin` 用户，不使用 root 密码。
+`.github/workflows/ci.yml` 在完整验证通过后上传静态构建 artifact。`.github/workflows/deploy.yml` 不再由 `workflow_run` 自动触发；必须由 `main` 分支手动触发，并提供成功 CI run ID 和对应 commit SHA。Deploy 会校验 run identity、下载同一 `okoct-release-<commit_sha>` artifact、验证 manifest 后才进入 SSH 部署步骤。部署流程使用专用 SSH 私钥和固定的 `admin` 用户，不使用 root 密码。
 
 GitHub 仓库需要配置以下 Secrets：
 

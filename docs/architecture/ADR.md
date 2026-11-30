@@ -48,3 +48,17 @@
 - 决策：保留 `src/seo` 作为生成期 SEO 规范实现，使用 `scripts/seo/engine.mjs` 对本地 `dist/` 或明确授权的本地预览执行构建后审计、报告、回归和质量门禁。
 - 原因：不引入数据库、CMS 或 TypeScript 运行时依赖，同时能验证真实静态产物与内容泄露风险。
 - 代价：当前规则以 HTML/静态资源和显式 redirect map 为输入；真实生产服务器、Search Console、现场性能和外部站点爬取仍需独立验证。
+
+## ADR-008：V0.5 使用 Git 管理国际化研究和审核边界
+
+- 状态：Accepted for V0.5
+- 决策：市场、locale metadata、关键词、SERP、SEO 观察对象、术语、监管来源和翻译审核关系使用显式 JSON/Markdown 记录；研究状态必须区分 verified、candidate、inference、pending、blocked。
+- 原因：保持静态构建和审计轨迹，不引入数据库或 CMS，并防止未知 metrics、医学审核人和监管结论被自动生成。
+- 代价：外部研究需要人工导入和重新验证；OpenSEO 数据不能替代专业医学、法律或语言审核。
+
+## ADR-009：V0.5 CI 与部署只使用同一份 manifest-backed artifact
+
+- 状态：Accepted for V0.5
+- 决策：CI 在验证通过后生成 `manifest.json + dist/ + reports/`，Deploy 下载并校验同一 artifact，再从 `artifact/dist` 打包；Deploy 不重新构建 workflow-run artifact。
+- 原因：修复多路径 artifact 下载后的目录层级不一致，并确保验证内容与部署内容相同。
+- 代价：artifact manifest 和路径契约成为 CI/CD 接口，任何结构变化都需要同步更新测试和 workflow。

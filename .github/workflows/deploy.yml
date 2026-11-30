@@ -1,10 +1,16 @@
 name: Deploy
 
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
   workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: "Successful CI commit SHA whose artifact should be deployed"
+        required: true
+        type: string
+      ci_run_id:
+        description: "Successful CI workflow run ID for that commit"
+        required: true
+        type: string
 
 permissions:
   actions: read
@@ -16,11 +22,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: >-
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'workflow_run' &&
-      github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.conclusion == 'success')
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -29,44 +31,44 @@ jobs:
 
     steps:
       - name: Checkout source for manual deployment
-        if: github.event_name == 'workflow_dispatch'
         uses: actions/checkout@v4
-
-      - name: Setup pnpm for manual deployment
-        if: github.event_name == 'workflow_dispatch'
-        uses: pnpm/action-setup@v4
         with:
-          version: 10.24.0
+          ref: ${{ inputs.commit_sha }}
 
-      - name: Setup Node.js for manual deployment
-        if: github.event_name == 'workflow_dispatch'
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24.22.3
-          cache: pnpm
-
-      - name: Install dependencies for manual deployment
-        if: github.event_name == 'workflow_dispatch'
-        run: pnpm install --frozen-lockfile
-
-      - name: Build static site for manual deployment
-        if: github.event_name == 'workflow_dispatch'
-        run: pnpm build
+      - name: Verify CI run identity
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CI_RUN_ID: ${{ inputs.ci_run_id }}
+          EXPECTED_SHA: ${{ inputs.commit_sha }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.head_sha')"
+          conclusion="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.conclusion')"
+          workflow_name="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.name')"
+          event_name="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.event')"
+          head_branch="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.head_branch')"
+          test "$actual_sha" = "$EXPECTED_SHA"
+          test "$conclusion" = "success"
+          test "$workflow_name" = "CI"
+          test "$event_name" = "push"
+          test "$head_branch" = "main"
 
       - name: Download verified CI artifact
-        if: github.event_name == 'workflow_run'
         uses: actions/download-artifact@v4
         with:
-          name: okoct-dist-${{ github.event.workflow_run.head_sha }}
-          path: dist
+          name: okoct-release-${{ inputs.commit_sha }}
+          path: ${{ runner.temp }}/okoct-release
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ inputs.ci_run_id }}
 
-      - name: Validate static artifact
-        run: test -f dist/index.html && test -f dist/robots.txt && test -f dist/sitemap.xml
+      - name: Validate downloaded CI artifact
+        run: node scripts/deployment/artifact.mjs validate --artifact "${{ runner.temp }}/okoct-release" --commit-sha "${{ inputs.commit_sha }}"
+
+      - name: Validate selected static artifact
+        run: test -f "${{ runner.temp }}/okoct-release/dist/index.html" && test -f "${{ runner.temp }}/okoct-release/dist/robots.txt" && test -f "${{ runner.temp }}/okoct-release/dist/sitemap.xml"
 
       - name: Package static artifact
-        run: tar -C dist -czf "$RUNNER_TEMP/okoct-dist.tar.gz" .
+        run: tar -C "${{ runner.temp }}/okoct-release/dist" -czf "$RUNNER_TEMP/okoct-dist.tar.gz" .
 
       - name: Configure deployment SSH
         env:
@@ -93,8 +95,8 @@ jobs:
           test -n "$DEPLOY_USER"
           scp_args=(-i "$HOME/.ssh/okoct_deploy" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -P 22)
           ssh_args=(-i "$HOME/.ssh/okoct_deploy" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -p 22)
-          remote_archive="/tmp/okoct-dist-${GITHUB_SHA}.tar.gz"
-          remote_stage="/tmp/okoct-release-${GITHUB_SHA}"
+          remote_archive="/tmp/okoct-dist-${{ inputs.commit_sha }}.tar.gz"
+          remote_stage="/tmp/okoct-release-${{ inputs.commit_sha }}"
           scp "${scp_args[@]}" "$RUNNER_TEMP/okoct-dist.tar.gz" "${DEPLOY_USER}@${DEPLOY_HOST}:${remote_archive}"
           ssh "${ssh_args[@]}" "${DEPLOY_USER}@${DEPLOY_HOST}" "set -euo pipefail
             test \"\$(id -u)\" -ne 0

@@ -1,0 +1,266 @@
+[
+  {
+    "id": "KW-TH-000001",
+    "keyword": "ปากกาลดน้ำหนัก",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "mixed",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000002",
+    "keyword": "ยาฉีดลดน้ำหนัก",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "mixed",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000003",
+    "keyword": "ปากกาลดน้ำหนักคืออะไร",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000004",
+    "keyword": "ปากกาลดน้ำหนักทำงานอย่างไร",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000005",
+    "keyword": "ผลข้างเคียงของปากกาลดน้ำหนัก",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000006",
+    "keyword": "GLP-1 คืออะไร",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000007",
+    "keyword": "เซมากลูไทด์",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000008",
+    "keyword": "เทอร์เซพาไทด์",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000009",
+    "keyword": "ลิรากลูไทด์",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000010",
+    "keyword": "การควบคุมน้ำหนัก",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000011",
+    "keyword": "โรคอ้วน",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  },
+  {
+    "id": "KW-TH-000012",
+    "keyword": "ความปลอดภัยของยา",
+    "locale": "th",
+    "market": "TH",
+    "searchEngine": "google",
+    "intent": "informational",
+    "evidenceState": "candidate",
+    "topicId": null,
+    "source": {
+      "provider": "user-supplied",
+      "dataset": "V0.5 seed list",
+      "method": "manual seed transcription",
+      "researchedAt": "2026-11-27",
+      "sourceUrl": null,
+      "limitations": [
+        "Seed candidate; demand, ranking, and SERP metrics are not researched."
+      ]
+    },
+    "metrics": { "searchVolume": null, "keywordDifficulty": null, "cpc": null },
+    "serpFeatures": []
+  }
+]

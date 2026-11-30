@@ -42,6 +42,14 @@
 - 本地构建审计与门禁可通过；远程 GitHub Actions CI 已 VERIFIED；Lighthouse 仅作为显式实验室命令，真实用户 Core Web Vitals、Search Console、真实关键词仍 Pending，自动生产部署因 artifact 校验失败为 BLOCKED。
 - 工程证据见 [V0.4 验证记录](../evidence/V0.4-VERIFICATION.md)。
 
+## V0.5 — International SEO & Thailand Localization（工程和研究基础 VERIFIED；专业发布门仍 Pending）
+
+- 修复 Build Once, Deploy Same Artifact 契约：CI 上传 `manifest.json + dist/ + reports/`，Deploy 下载并验证同一产物；未执行生产 SSH 部署。
+- 建立 Thailand market/locale contract、独立 localized metadata 校验、术语/监管来源/翻译 revision/hash 校验和国际 SEO audit CLI。
+- 通过 OpenSEO 完成 2026-11-27 Thai seed、exact keyword metrics 和有限 desktop SERP 研究；真实 English/Chinese metrics、Search Console、专业医学/法律/翻译审核仍 Pending。
+- 建立 18 个候选 seeds、5 个 Thai exact research records、4 个完整 SERP evidence records、SEO 观察对象和 12 项非公开本地化 content plan；未知指标保持 null。
+- V0.5 工程与研究证据见 [V0.5 验证记录](../evidence/V0.5-VERIFICATION.md)。
+
 ## 不在路线图默认范围内
 
 数据库、CMS、用户账号、诊断、个性化治疗、购药、处方、药品推广和医疗咨询不属于默认路线；若业务要改变，必须重新获得明确批准并完成架构和法律评审。

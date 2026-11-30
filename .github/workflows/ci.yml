@@ -42,14 +42,23 @@ jobs:
       - name: Run SEO regression comparison
         run: pnpm seo:compare
 
+      - name: Run localization validation
+        run: pnpm localization:validate
+
+      - name: Run international SEO audit
+        run: pnpm localization:audit
+
+      - name: Package verified static artifact
+        run: pnpm artifact:package
+
+      - name: Validate packaged static artifact
+        run: pnpm artifact:validate
+
       - name: Upload verified static artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: okoct-dist-${{ github.sha }}
-          path: |
-            dist
-            seo-lab/reports
-            seo-lab/baselines/seo-audit.json
+          name: okoct-release-${{ github.sha }}
+          path: .artifacts/okoct-release
           if-no-files-found: error
           retention-days: 7

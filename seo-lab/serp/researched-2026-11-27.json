@@ -1,0 +1,243 @@
+{
+  "market": "TH",
+  "locale": "th",
+  "searchEngine": "google",
+  "device": "desktop",
+  "researchDate": "2026-11-27",
+  "provider": "openseo",
+  "method": "get_serp_results depth 10 with three merged reads per keyword",
+  "limitations": [
+    "OpenSEO returned Google redirect URLs in this run; this record stores domains, positions, and titles observed in the returned evidence.",
+    "Best position is evidence from the merged reads; rank is not a guarantee and was not collected for okoct.com.",
+    "SERP observations are not medical evidence."
+  ],
+  "records": [
+    {
+      "id": "SERP-TH-000001",
+      "keywordId": "KW-TH-RESEARCH-000001",
+      "keyword": "ปากกาลดน้ำหนัก",
+      "market": "TH",
+      "locale": "th",
+      "searchEngine": "google",
+      "device": "desktop",
+      "searchedAt": "2026-11-27",
+      "method": "OpenSEO get_serp_results depth 10, three merged reads",
+      "evidenceState": "verified",
+      "serpFeatures": [],
+      "organicResults": [
+        {
+          "position": 1,
+          "url": null,
+          "domain": "instagram.com",
+          "seenIn": 2,
+          "title": "ปากกาลดน้ำหนักฉีดมาจะ2 เดือนแล้วไม่เห็นได้ผลเลย"
+        },
+        {
+          "position": 2,
+          "url": null,
+          "domain": "facebook.com",
+          "seenIn": 2,
+          "title": "ปากกา ลด น้ำหนัก"
+        },
+        {
+          "position": 4,
+          "url": null,
+          "domain": "helenathailand.co",
+          "seenIn": 2,
+          "title": "ปากกาลดน้ำหนัก ใช้ผิดเสี่ยงโยโย่ อันตรายกว่าที่คิด"
+        },
+        {
+          "position": 6,
+          "url": null,
+          "domain": "gowabi.com",
+          "seenIn": 2,
+          "title": "ปากกาลดน้ำหนัก ราคาคุ้มกับผลลัพธ์ไหม"
+        }
+      ],
+      "source": {
+        "provider": "openseo",
+        "dataset": "Thailand desktop SERP sample 2026-11-27",
+        "method": "get_serp_results",
+        "researchedAt": "2026-11-27",
+        "sourceUrl": null,
+        "limitations": [
+          "Final URLs were not requested; domains and observed titles are retained."
+        ]
+      }
+    },
+    {
+      "id": "SERP-TH-000002",
+      "keywordId": "KW-TH-RESEARCH-000002",
+      "keyword": "ยาฉีดลดน้ำหนัก",
+      "market": "TH",
+      "locale": "th",
+      "searchEngine": "google",
+      "device": "desktop",
+      "searchedAt": "2026-11-27",
+      "method": "OpenSEO get_serp_results depth 10, three merged reads",
+      "evidenceState": "verified",
+      "serpFeatures": [
+        "ai_overview",
+        "video",
+        "people_also_ask",
+        "related_searches"
+      ],
+      "organicResults": [
+        {
+          "position": 1,
+          "url": null,
+          "domain": "bumrungrad.com",
+          "seenIn": 3,
+          "title": "ยาฉีดควบคุมน้ำหนัก (ปากกาลดน้ำหนัก) ช่วยรักษาโรคอ้วนได้จริง"
+        },
+        {
+          "position": 2,
+          "url": null,
+          "domain": "vsquareclinic.com",
+          "seenIn": 3,
+          "title": "แนะนำปากกาลดน้ำหนักรายสัปดาห์ แต่ละยี่ห้อ พร้อมตารางฉีด"
+        },
+        {
+          "position": 3,
+          "url": null,
+          "domain": "th.yanhee.net",
+          "seenIn": 3,
+          "title": "ยาฉีดควบคุมความหิว"
+        },
+        {
+          "position": 6,
+          "url": null,
+          "domain": "med.cmu.ac.th",
+          "seenIn": 3,
+          "title": "ฮิตทั่วโลก! ปากกาลดน้ำหนักคืออะไร ใครใช้ได้บ้าง"
+        },
+        {
+          "position": 4,
+          "url": null,
+          "domain": "samitivejhospitals.com",
+          "seenIn": 2,
+          "title": "ปากกาลดน้ำหนัก ผอมชัวร์หรือมั่วนิ่ม"
+        }
+      ],
+      "source": {
+        "provider": "openseo",
+        "dataset": "Thailand desktop SERP sample 2026-11-27",
+        "method": "get_serp_results",
+        "researchedAt": "2026-11-27",
+        "sourceUrl": null,
+        "limitations": [
+          "Final URLs were not requested; domains and observed titles are retained."
+        ]
+      }
+    },
+    {
+      "id": "SERP-TH-000003",
+      "keywordId": "KW-TH-RESEARCH-000003",
+      "keyword": "GLP-1 คืออะไร",
+      "market": "TH",
+      "locale": "th",
+      "searchEngine": "google",
+      "device": "desktop",
+      "searchedAt": "2026-11-27",
+      "method": "OpenSEO get_serp_results depth 10, three merged reads",
+      "evidenceState": "verified",
+      "serpFeatures": [],
+      "organicResults": [
+        {
+          "position": 3,
+          "url": null,
+          "domain": "taamjib.hd.co.th",
+          "seenIn": 2,
+          "title": "ยาฉีด GLP-1 คืออะไร?"
+        }
+      ],
+      "source": {
+        "provider": "openseo",
+        "dataset": "Thailand desktop SERP sample 2026-11-27",
+        "method": "get_serp_results",
+        "researchedAt": "2026-11-27",
+        "sourceUrl": null,
+        "limitations": [
+          "Final URLs were not requested; domains and observed titles are retained."
+        ]
+      }
+    },
+    {
+      "id": "SERP-TH-000004",
+      "keywordId": "KW-TH-RESEARCH-000004",
+      "keyword": "การควบคุมน้ำหนัก",
+      "market": "TH",
+      "locale": "th",
+      "searchEngine": "google",
+      "device": "desktop",
+      "searchedAt": "2026-11-27",
+      "method": "OpenSEO get_serp_results depth 10, three merged reads",
+      "evidenceState": "verified",
+      "serpFeatures": [],
+      "organicResults": [
+        {
+          "position": 1,
+          "url": null,
+          "domain": "medi.co.th",
+          "seenIn": 2,
+          "title": "ลดน้ำหนักอย่างไรให้สำเร็จอย่างยั่งยืน"
+        },
+        {
+          "position": 2,
+          "url": null,
+          "domain": "scmcthailand.com",
+          "seenIn": 2,
+          "title": "การควบคุมน้ำหนักดูแลโดยแพทย์"
+        },
+        {
+          "position": 5,
+          "url": null,
+          "domain": "wellmedbangkok.com",
+          "seenIn": 2,
+          "title": "การจัดการน้ำหนักอย่างยั่งยืน"
+        },
+        {
+          "position": 6,
+          "url": null,
+          "domain": "dltv.ac.th",
+          "seenIn": 2,
+          "title": "ใบความรู้ เรื่อง การดูแลและควบคุมน้ำหนัก"
+        }
+      ],
+      "source": {
+        "provider": "openseo",
+        "dataset": "Thailand desktop SERP sample 2026-11-27",
+        "method": "get_serp_results",
+        "researchedAt": "2026-11-27",
+        "sourceUrl": null,
+        "limitations": [
+          "Final URLs were not requested; domains and observed titles are retained."
+        ]
+      }
+    },
+    {
+      "id": "SERP-TH-000005",
+      "keywordId": "KW-TH-RESEARCH-000005",
+      "keyword": "ผลข้างเคียงของปากกาลดน้ำหนัก",
+      "market": "TH",
+      "locale": "th",
+      "searchEngine": "google",
+      "device": "desktop",
+      "searchedAt": "2026-11-27",
+      "method": "OpenSEO get_serp_results; complete evidence record pending",
+      "evidenceState": "pending",
+      "serpFeatures": [],
+      "organicResults": [],
+      "source": {
+        "provider": "openseo",
+        "dataset": "Thailand desktop SERP sample 2026-11-27",
+        "method": "get_serp_results",
+        "researchedAt": "2026-11-27",
+        "sourceUrl": null,
+        "limitations": [
+          "Complete evidence was not retained for this exact query."
+        ]
+      }
+    }
+  ]
+}
