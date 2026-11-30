@@ -122,7 +122,10 @@ async function run() {
     const records = await readJson(
       "editorial/translation-reviews/records.json",
     );
-    const reviewErrors = validateTranslationReviews(records);
+    const currentRevisions = await readJson(
+      "editorial/translation-reviews/current-revisions.json",
+    );
+    const reviewErrors = validateTranslationReviews(records, currentRevisions);
     if (reviewErrors.length > 0) return fail(reviewErrors.join("; "));
     const approved = records.filter(
       (record) => record.status === "approved",
@@ -155,6 +158,9 @@ async function run() {
     const translationReviews = await readJson(
       "editorial/translation-reviews/records.json",
     );
+    const currentRevisions = await readJson(
+      "editorial/translation-reviews/current-revisions.json",
+    );
     const regulatoryUsages = await readJson(
       "seo-lab/localization/regulatory-usage.json",
     );
@@ -164,7 +170,7 @@ async function run() {
       ...validateKeywordRecords(researched.records),
       ...validateTerminologyRecords(terminology),
       ...validateRegulatoryRecords(regulatory),
-      ...validateTranslationReviews(translationReviews),
+      ...validateTranslationReviews(translationReviews, currentRevisions),
       ...validateRegulatoryUsages(regulatoryUsages, regulatory),
     ];
     if (errors.length > 0) return fail(errors.join("; "));
@@ -185,26 +191,35 @@ async function run() {
     const translationReviews = await readJson(
       "editorial/translation-reviews/records.json",
     );
+    const currentRevisions = await readJson(
+      "editorial/translation-reviews/current-revisions.json",
+    );
     const regulatorySources = await readJson(
       "editorial/regulatory-research/sources.json",
     );
     const regulatoryUsages = await readJson(
       "seo-lab/localization/regulatory-usage.json",
     );
+    const keywordMappings = await readJson(
+      "seo-lab/localization/keyword-mappings.json",
+    );
     const usageErrors = [
-      ...validateTranslationReviews(translationReviews),
+      ...validateTranslationReviews(translationReviews, currentRevisions),
       ...validateRegulatoryUsages(regulatoryUsages, regulatorySources),
     ];
     if (usageErrors.length > 0) return fail(usageErrors.join("; "));
     const regulatoryById = new Map(
       regulatorySources.map((source) => [source.id, source]),
     );
+    const currentById = new Map(
+      currentRevisions.map((record) => [record.id, record]),
+    );
     const auditTranslations = translationReviews.map((record) => ({
       sourceArticleId: record.sourceArticleId,
       targetArticleId: record.targetArticleId,
-      sourceRevision: record.sourceRevision,
-      targetRevision: record.targetRevision,
-      sourceContentHash: record.contentHash,
+      sourceRevision: currentById.get(record.sourceArticleId)?.revision,
+      targetRevision: currentById.get(record.targetArticleId)?.revision,
+      sourceContentHash: currentById.get(record.sourceArticleId)?.contentHash,
       targetPublished: record.status === "approved",
       review: {
         sourceRevision: record.sourceRevision,
@@ -221,6 +236,7 @@ async function run() {
       issues: analyzeInternational({
         pages: crawl.pages,
         translations: auditTranslations,
+        keywordMappings,
         regulatoryReferences: regulatoryUsages.map((usage) => ({
           ...usage,
           ...regulatoryById.get(usage.sourceId),

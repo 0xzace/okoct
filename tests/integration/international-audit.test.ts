@@ -79,6 +79,24 @@ describe("international SEO audit", () => {
     );
   });
 
+  it("rejects a hreflang code that points to a page in another locale", () => {
+    const th = "https://okoct.com/th/articles/glp-1/";
+    const en = "https://okoct.com/en/articles/glp-1/";
+    const issues = analyzeInternational({
+      pages: [
+        page(th, "th", [{ hreflang: "en", href: th }]),
+        page(en, "en", [
+          { hreflang: "en", href: en },
+          { hreflang: "th", href: th },
+        ]),
+      ],
+    });
+
+    expect(issues.map((issue) => issue.ruleId)).toContain(
+      "I18N_HREFLANG_LANGUAGE",
+    );
+  });
+
   it("blocks unpublished translations, revision mismatches, missing mappings, and foreign jurisdiction references", () => {
     const source = "https://okoct.com/th/articles/glp-1/";
     const target = "https://okoct.com/en/articles/glp-1/";

@@ -122,6 +122,20 @@ export function analyzeInternational(input) {
           );
           continue;
         }
+        if (
+          alternate.hreflang !== "x-default" &&
+          target.language !== alternate.hreflang
+        ) {
+          issues.push(
+            issue(
+              "I18N_HREFLANG_LANGUAGE",
+              page.url,
+              "Localized alternate hreflang does not match the target page language.",
+              `${alternate.hreflang} -> ${target.language}`,
+              "Use the target page's actual locale in the hreflang attribute.",
+            ),
+          );
+        }
         if (target.noindex) {
           issues.push(
             issue(

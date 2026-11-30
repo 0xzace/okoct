@@ -83,6 +83,19 @@ describe("international research import", () => {
     );
   });
 
+  it("rejects whitespace-only numeric metrics", () => {
+    const csv = [
+      "id,keyword,locale,market,searchEngine,provider,dataset,method,evidenceState,researchedAt,limitations,searchVolume,keywordDifficulty,cpc",
+      'KW-TH-000004,"GLP-1 คืออะไร",th,TH,google,manual,"V0.5 import","manual import",pending,2026-11-27,"candidate record"," ",,',
+    ].join("\n");
+
+    const result = parseKeywordImport(csv, "csv");
+
+    expect(result.issues.map((issue) => issue.code)).toContain(
+      "RESEARCH_METRIC_INVALID",
+    );
+  });
+
   it("rejects duplicates, market mismatch, unsupported providers, and invalid metrics", () => {
     const result = parseKeywordImport(
       JSON.stringify([

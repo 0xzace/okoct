@@ -155,6 +155,7 @@ export function validateResearchRecord(value: unknown): ValidationIssue[] {
 
 function parseNullableNumber(value: unknown): number | null {
   if (value === "" || value === null || value === undefined) return null;
+  if (typeof value === "string" && value.trim() === "") return Number.NaN;
   return typeof value === "number" ? value : Number(value);
 }
 

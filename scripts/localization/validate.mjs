@@ -144,6 +144,7 @@ function parseCsv(input) {
 
 function nullableNumber(value) {
   if (value === "" || value === undefined || value === null) return null;
+  if (typeof value === "string" && value.trim() === "") return Number.NaN;
   return Number(value);
 }
 
@@ -180,6 +181,12 @@ function csvKeywordRecords(input) {
 }
 
 export function parseKeywordImport(input, format) {
+  if (!["json", "csv"].includes(format)) {
+    return {
+      records: [],
+      errors: [`unsupported keyword import format: ${format}`],
+    };
+  }
   let records;
   try {
     records = format === "csv" ? csvKeywordRecords(input) : JSON.parse(input);
@@ -303,8 +310,11 @@ export function validateRegulatoryRecords(records) {
   return errors;
 }
 
-export function validateTranslationReviews(records) {
+export function validateTranslationReviews(records, currentRevisions = []) {
   const errors = [];
+  const current = new Map(
+    currentRevisions.map((record) => [record.id, record]),
+  );
   for (const record of records) {
     if (!record.sourceArticleId || !record.targetArticleId)
       errors.push("translation article IDs are required");
@@ -328,6 +338,29 @@ export function validateTranslationReviews(records) {
       errors.push(
         `translation review date invalid: ${record.targetArticleId ?? "missing"}`,
       );
+    if (currentRevisions.length > 0) {
+      const source = current.get(record.sourceArticleId);
+      const target = current.get(record.targetArticleId);
+      if (!source || !target) {
+        errors.push(
+          `translation current revision missing: ${record.targetArticleId ?? "missing"}`,
+        );
+      } else {
+        if (
+          source.revision !== record.sourceRevision ||
+          target.revision !== record.targetRevision
+        ) {
+          errors.push(
+            `translation current revision mismatch: ${record.targetArticleId}`,
+          );
+        }
+        if (source.contentHash !== record.contentHash) {
+          errors.push(
+            `translation current hash mismatch: ${record.targetArticleId}`,
+          );
+        }
+      }
+    }
   }
   return errors;
 }
@@ -336,6 +369,12 @@ export function validateRegulatoryUsages(usages, sources) {
   const errors = [];
   const sourceIds = new Map(sources.map((source) => [source.id, source]));
   for (const usage of usages) {
+    if (!/^REGUSE-[A-Z0-9-]+$/.test(usage.id ?? "")) {
+      errors.push(`regulatory usage ID invalid: ${usage.id ?? "missing"}`);
+    }
+    if (!usage.articleId || !usage.claim) {
+      errors.push(`regulatory usage linkage missing: ${usage.id ?? "missing"}`);
+    }
     const source = sourceIds.get(usage.sourceId);
     if (!source) {
       errors.push(
