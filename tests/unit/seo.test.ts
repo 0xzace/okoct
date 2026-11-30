@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { buildSeoMetadata } from "../../src/seo/metadata";
 import { getHreflangLinks, toAbsoluteUrl } from "../../src/seo/urls";
-import { buildWebPageJsonLd } from "../../src/seo/structured-data";
+import {
+  buildBreadcrumbJsonLd,
+  buildWebPageJsonLd,
+} from "../../src/seo/structured-data";
 
 describe("SEO metadata", () => {
   it("normalizes relative paths into absolute trailing-slash URLs", () => {
@@ -99,5 +102,17 @@ describe("SEO metadata", () => {
     expect(JSON.stringify(jsonLd)).not.toMatch(
       /doctor|hospital|guarantee|cure/i,
     );
+  });
+
+  it("normalizes breadcrumb item URLs for structured data", () => {
+    const jsonLd = buildBreadcrumbJsonLd([
+      { name: "หน้าแรก", url: "/th/" },
+      { name: "ความปลอดภัย", url: "/th/safety/" },
+    ]);
+
+    expect(jsonLd.itemListElement).toMatchObject([
+      { item: "https://okoct.com/th/" },
+      { item: "https://okoct.com/th/safety/" },
+    ]);
   });
 });

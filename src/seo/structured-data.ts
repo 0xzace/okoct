@@ -1,5 +1,6 @@
 import { SITE_CONFIG } from "../config/site";
 import type { Locale } from "../i18n/config";
+import { toAbsoluteUrl } from "./urls";
 
 export type WebPageJsonLdInput = {
   title: string;
@@ -47,7 +48,7 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.url,
+      item: toAbsoluteUrl(item.url),
     })),
   } as const;
 }
