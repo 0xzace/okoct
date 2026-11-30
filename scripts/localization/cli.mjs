@@ -77,10 +77,14 @@ async function run() {
       market: record.market ?? serp.market,
       locale: record.locale ?? serp.locale,
     }));
+    const keywordIds = new Set([
+      ...records.map((record) => record.id),
+      ...researched.records.map((record) => record.id),
+    ]);
     const errors = [
       ...validateKeywordRecords(records),
       ...validateKeywordRecords(researched.records),
-      ...validateSerpRecords(serpRecords),
+      ...validateSerpRecords(serpRecords, keywordIds),
     ];
     if (errors.length > 0) return fail(errors.join("; "));
     const byState = Object.groupBy(records, (record) => record.evidenceState);
@@ -177,11 +181,15 @@ async function run() {
       market: record.market ?? serp.market,
       locale: record.locale ?? serp.locale,
     }));
+    const keywordIds = new Set([
+      ...keywords.map((record) => record.id),
+      ...researched.records.map((record) => record.id),
+    ]);
     const errors = [
       ...validateMarketRecord(market),
       ...validateKeywordRecords(keywords),
       ...validateKeywordRecords(researched.records),
-      ...validateSerpRecords(serpRecords),
+      ...validateSerpRecords(serpRecords, keywordIds),
       ...validateTerminologyRecords(terminology),
       ...validateRegulatoryRecords(regulatory),
       ...validateTranslationReviews(translationReviews, currentRevisions),
@@ -278,7 +286,15 @@ async function run() {
       market: record.market ?? report.market,
       locale: record.locale ?? report.locale,
     }));
-    const serpErrors = validateSerpRecords(serpRecords);
+    const seedKeywords = await loadKeywordSeeds();
+    const researchedKeywords = await readJson(
+      "seo-lab/keywords/th/researched-2026-11-27.json",
+    );
+    const keywordIds = new Set([
+      ...seedKeywords.map((record) => record.id),
+      ...researchedKeywords.records.map((record) => record.id),
+    ]);
+    const serpErrors = validateSerpRecords(serpRecords, keywordIds);
     if (serpErrors.length > 0) return fail(serpErrors.join("; "));
     const verified = report.records.filter(
       (record) => record.evidenceState === "verified",

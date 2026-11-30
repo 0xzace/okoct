@@ -5,6 +5,7 @@ import {
   validateResearchRecord,
 } from "../../../src/localization/research/import";
 import type { KeywordResearchRecord } from "../../../src/localization/research/types";
+import { validateSerpRecords } from "../../../scripts/localization/validate.mjs";
 
 const record = (
   overrides: Partial<KeywordResearchRecord> = {},
@@ -152,5 +153,68 @@ describe("international research import", () => {
         },
       }),
     ).toEqual([]);
+  });
+
+  it("rejects duplicate positions, empty verified SERPs, and unknown keyword IDs", () => {
+    const issues = validateSerpRecords(
+      [
+        {
+          id: "SERP-TH-000001",
+          keywordId: "KW-UNKNOWN",
+          keyword: "GLP-1",
+          market: "TH",
+          locale: "th",
+          searchEngine: "google",
+          device: "desktop",
+          searchedAt: "2026-11-27",
+          method: "test",
+          evidenceState: "verified",
+          serpFeatures: [],
+          organicResults: [
+            { position: 1, url: null, title: "One" },
+            { position: 1, url: null, title: "Duplicate" },
+          ],
+          source: {
+            provider: "openseo",
+            dataset: "test",
+            method: "test",
+            researchedAt: "2026-11-27",
+            sourceUrl: null,
+            limitations: [],
+          },
+        },
+        {
+          id: "SERP-TH-000002",
+          keywordId: "KW-TH-000001",
+          keyword: "GLP-1",
+          market: "TH",
+          locale: "th",
+          searchEngine: "google",
+          device: "desktop",
+          searchedAt: "2026-11-27",
+          method: "test",
+          evidenceState: "verified",
+          serpFeatures: [],
+          organicResults: [],
+          source: {
+            provider: "openseo",
+            dataset: "test",
+            method: "test",
+            researchedAt: "2026-11-27",
+            sourceUrl: null,
+            limitations: [],
+          },
+        },
+      ],
+      new Set(["KW-TH-000001"]),
+    );
+
+    expect(issues).toEqual(
+      expect.arrayContaining([
+        "SERP keyword ID unknown: KW-UNKNOWN",
+        "SERP positions must be unique: SERP-TH-000001",
+        "verified SERP requires organic results: SERP-TH-000002",
+      ]),
+    );
   });
 });

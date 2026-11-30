@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { validateRegulatorySource } from "../../../src/localization/regulatory/registry";
 import type { RegulatorySource } from "../../../src/localization/regulatory/types";
+import { validateRegulatoryUsages } from "../../../scripts/localization/validate.mjs";
 
 const source = (jurisdiction = "Thailand"): RegulatorySource => ({
   id: "SRC-TH-000001",
@@ -32,5 +33,22 @@ describe("regulatory source registry", () => {
         expect.objectContaining({ code: "REGULATORY_JURISDICTION_MISMATCH" }),
       ]),
     );
+  });
+
+  it("rejects a pending Thailand source from regulatory usage", () => {
+    expect(
+      validateRegulatoryUsages(
+        [
+          {
+            id: "REGUSE-000001",
+            sourceId: "SRC-TH-000001",
+            jurisdiction: "Thailand",
+            articleId: "ART-000001-TH",
+            claim: "pending claim",
+          },
+        ],
+        [{ ...source(), verificationStatus: "pending" }],
+      ),
+    ).toContain("regulatory usage source is not verified: SRC-TH-000001");
   });
 });

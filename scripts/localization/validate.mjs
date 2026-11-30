@@ -236,7 +236,7 @@ export function parseKeywordImport(input, format) {
   return { records, errors: validateKeywordRecords(records) };
 }
 
-export function validateSerpRecords(records) {
+export function validateSerpRecords(records, keywordIds = null) {
   const errors = [];
   const ids = new Set();
   for (const record of records) {
@@ -256,6 +256,9 @@ export function validateSerpRecords(records) {
       !["desktop", "mobile"].includes(record.device)
     )
       errors.push(`SERP typed fields missing: ${record.id}`);
+    if (keywordIds && !keywordIds.has(record.keywordId)) {
+      errors.push(`SERP keyword ID unknown: ${record.keywordId}`);
+    }
     if (
       !record.searchedAt ||
       Number.isNaN(Date.parse(record.searchedAt)) ||
@@ -290,6 +293,18 @@ export function validateSerpRecords(records) {
       ) {
         errors.push(`SERP organic result invalid: ${record.id}`);
       }
+    }
+    const positions = (record.organicResults ?? []).map(
+      (result) => result.position,
+    );
+    if (new Set(positions).size !== positions.length) {
+      errors.push(`SERP positions must be unique: ${record.id}`);
+    }
+    if (
+      record.evidenceState === "verified" &&
+      record.organicResults.length === 0
+    ) {
+      errors.push(`verified SERP requires organic results: ${record.id}`);
     }
   }
   return errors;
@@ -420,6 +435,9 @@ export function validateRegulatoryUsages(usages, sources) {
       source.jurisdiction !== "Thailand"
     ) {
       errors.push(`regulatory usage jurisdiction mismatch: ${usage.sourceId}`);
+    }
+    if (source.verificationStatus !== "verified") {
+      errors.push(`regulatory usage source is not verified: ${usage.sourceId}`);
     }
   }
   return errors;
