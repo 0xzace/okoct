@@ -153,7 +153,11 @@ async function validateManifestEntries(artifact, manifest, errors) {
   if (!manifest?.entries) return;
 
   for (const entry of manifest.entries) {
-    const path = join(artifact, entry.path);
+    const path = resolve(artifact, entry.path);
+    if (path !== artifact && !path.startsWith(`${artifact}${sep}`)) {
+      addError(errors, `manifest path escapes artifact root: ${entry.path}`);
+      continue;
+    }
     if (!(await exists(path))) {
       addError(errors, `manifest file missing: ${entry.path}`);
       continue;
@@ -163,6 +167,19 @@ async function validateManifestEntries(artifact, manifest, errors) {
     if (file.size !== entry.bytes || (await hashFile(path)) !== entry.sha256) {
       addError(errors, `manifest hash mismatch: ${entry.path}`);
     }
+  }
+}
+
+async function validateExactFileList(artifact, manifest, errors) {
+  if (!manifest?.entries) return;
+
+  const listed = new Set(manifest.entries.map((entry) => entry.path));
+  const actual = (await collectFiles(artifact))
+    .map((path) => artifactRelative(path, artifact))
+    .filter((path) => path !== "manifest.json");
+
+  for (const path of actual) {
+    if (!listed.has(path)) addError(errors, `unlisted artifact file: ${path}`);
   }
 }
 
@@ -189,6 +206,7 @@ export async function validateArtifact({ artifact }) {
   const manifest = await readManifest(artifactRoot, errors);
   await validateRequiredFiles(artifactRoot, errors);
   await validateManifestEntries(artifactRoot, manifest, errors);
+  await validateExactFileList(artifactRoot, manifest, errors);
   await validateStaticLeakage(artifactRoot, errors);
 
   return { passed: errors.length === 0, errors, artifact: artifactRoot };

@@ -3,8 +3,10 @@ import { resolve } from "node:path";
 import { crawlDist } from "../seo/engine.mjs";
 import { analyzeInternational } from "./international.mjs";
 import {
+  parseKeywordImport,
   validateKeywordRecords,
   validateMarketRecord,
+  validateSerpRecords,
   validateTerminologyRecords,
 } from "./validate.mjs";
 import { renderEvidenceReport } from "./report.mjs";
@@ -66,7 +68,10 @@ async function run() {
     const researched = await readJson(
       "seo-lab/keywords/th/researched-2026-11-27.json",
     );
-    const errors = validateKeywordRecords(records);
+    const errors = [
+      ...validateKeywordRecords(records),
+      ...validateKeywordRecords(researched.records),
+    ];
     if (errors.length > 0) return fail(errors.join("; "));
     const byState = Object.groupBy(records, (record) => record.evidenceState);
     output(
@@ -123,10 +128,14 @@ async function run() {
   if (command === "localization:validate") {
     const market = await readJson("seo-lab/markets/thailand/market.json");
     const keywords = await loadKeywordSeeds();
+    const researched = await readJson(
+      "seo-lab/keywords/th/researched-2026-11-27.json",
+    );
     const terminology = await readJson("editorial/terminology/registry.json");
     const errors = [
       ...validateMarketRecord(market),
       ...validateKeywordRecords(keywords),
+      ...validateKeywordRecords(researched.records),
       ...validateTerminologyRecords(terminology),
     ];
     if (errors.length > 0) return fail(errors.join("; "));
@@ -134,6 +143,7 @@ async function run() {
       ok: true,
       market: market.id,
       keywords: keywords.length,
+      researchedKeywords: researched.records.length,
       terminology: terminology.length,
     });
     return;
@@ -141,11 +151,20 @@ async function run() {
 
   if (command === "localization:audit") {
     const crawl = await crawlDist({ dist: resolve(option("dist", "dist")) });
+    const translationReviews = await readJson(
+      "editorial/translation-reviews/records.json",
+    );
+    const regulatoryUsages = await readJson(
+      "seo-lab/localization/regulatory-usage.json",
+    );
     const report = {
-      generatedAt: new Date().toISOString(),
       evidenceState: "verified",
       source: "local static dist",
-      issues: analyzeInternational({ pages: crawl.pages }),
+      issues: analyzeInternational({
+        pages: crawl.pages,
+        translations: translationReviews,
+        regulatoryReferences: regulatoryUsages,
+      }),
     };
     await mkdir(resolve(root, "seo-lab/reports"), { recursive: true });
     await writeFile(
@@ -161,11 +180,13 @@ async function run() {
   }
 
   if (["serp:report", "competitor:report"].includes(command)) {
-    output({
+    const report = {
       status: "pending",
       evidenceState: "blocked",
       message: "No authorized external research records are present.",
-    });
+    };
+    output(report);
+    process.exitCode = 1;
     return;
   }
 
@@ -174,11 +195,45 @@ async function run() {
     if (!input) return fail(`${command} requires --input`);
     const source = await readFile(resolve(root, input), "utf8");
     if (!source.trim()) return fail(`${command} input is empty`);
+    if (command === "keyword:import") {
+      const format = option("format", input.endsWith(".csv") ? "csv" : "json");
+      const result = parseKeywordImport(source, format);
+      if (result.errors.length > 0) return fail(result.errors.join("; "));
+      output({
+        ok: true,
+        records: result.records.length,
+        changed: false,
+        message:
+          "Import validation passed; no approval or publication record was created.",
+      });
+      return;
+    }
+    let serpRecords;
+    let serpDocument;
+    try {
+      serpDocument = JSON.parse(source);
+    } catch (error) {
+      return fail(error instanceof Error ? error.message : String(error));
+    }
+    if (Array.isArray(serpDocument)) {
+      serpRecords = serpDocument;
+    } else if (Array.isArray(serpDocument?.records)) {
+      serpRecords = serpDocument.records.map((record) => ({
+        ...record,
+        market: record.market ?? serpDocument.market,
+        locale: record.locale ?? serpDocument.locale,
+      }));
+    }
+    if (!Array.isArray(serpRecords))
+      return fail("SERP import must be an array");
+    const serpErrors = validateSerpRecords(serpRecords);
+    if (serpErrors.length > 0) return fail(serpErrors.join("; "));
     output({
       ok: true,
+      records: serpRecords.length,
       changed: false,
       message:
-        "Import validation is report-only; no approval or publication record was created.",
+        "Import validation passed; no approval or publication record was created.",
     });
     return;
   }

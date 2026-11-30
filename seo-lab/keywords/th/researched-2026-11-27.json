@@ -20,53 +20,137 @@
     {
       "id": "KW-TH-RESEARCH-000001",
       "keyword": "ปากกาลดน้ำหนัก",
+      "locale": "th",
+      "market": "TH",
+      "searchEngine": "google",
       "intent": "informational",
       "evidenceState": "verified",
-      "searchVolume": 27100,
-      "keywordDifficulty": 0,
-      "cpc": 0.52,
-      "paidCompetition": 0.88
+      "topicId": null,
+      "source": {
+        "provider": "openseo",
+        "dataset": "Thailand exact keyword metrics 2026-11-27",
+        "method": "get_keyword_metrics after research_keywords seed discovery",
+        "researchedAt": "2026-11-27",
+        "sourceUrl": null,
+        "limitations": [
+          "Provider estimates; not medical evidence or publication approval."
+        ]
+      },
+      "metrics": {
+        "searchVolume": 27100,
+        "keywordDifficulty": 0,
+        "cpc": 0.52,
+        "paidCompetition": 0.88
+      },
+      "serpFeatures": []
     },
     {
       "id": "KW-TH-RESEARCH-000002",
       "keyword": "ยาฉีดลดน้ำหนัก",
+      "locale": "th",
+      "market": "TH",
+      "searchEngine": "google",
       "intent": "informational",
       "evidenceState": "verified",
-      "searchVolume": 1000,
-      "keywordDifficulty": 0,
-      "cpc": 0.42,
-      "paidCompetition": 0.57
+      "topicId": null,
+      "source": {
+        "provider": "openseo",
+        "dataset": "Thailand exact keyword metrics 2026-11-27",
+        "method": "get_keyword_metrics after research_keywords seed discovery",
+        "researchedAt": "2026-11-27",
+        "sourceUrl": null,
+        "limitations": [
+          "Provider estimates; not medical evidence or publication approval."
+        ]
+      },
+      "metrics": {
+        "searchVolume": 1000,
+        "keywordDifficulty": 0,
+        "cpc": 0.42,
+        "paidCompetition": 0.57
+      },
+      "serpFeatures": []
     },
     {
       "id": "KW-TH-RESEARCH-000003",
       "keyword": "GLP-1 คืออะไร",
+      "locale": "th",
+      "market": "TH",
+      "searchEngine": "google",
       "intent": "informational",
       "evidenceState": "verified",
-      "searchVolume": 320,
-      "keywordDifficulty": null,
-      "cpc": 1.06,
-      "paidCompetition": 0.51
+      "topicId": null,
+      "source": {
+        "provider": "openseo",
+        "dataset": "Thailand exact keyword metrics 2026-11-27",
+        "method": "get_keyword_metrics after research_keywords seed discovery",
+        "researchedAt": "2026-11-27",
+        "sourceUrl": null,
+        "limitations": [
+          "Provider estimates; keyword difficulty unavailable for this term."
+        ]
+      },
+      "metrics": {
+        "searchVolume": 320,
+        "keywordDifficulty": null,
+        "cpc": 1.06,
+        "paidCompetition": 0.51
+      },
+      "serpFeatures": []
     },
     {
       "id": "KW-TH-RESEARCH-000004",
       "keyword": "การควบคุมน้ำหนัก",
+      "locale": "th",
+      "market": "TH",
+      "searchEngine": "google",
       "intent": "informational",
       "evidenceState": "verified",
-      "searchVolume": 110,
-      "keywordDifficulty": 0,
-      "cpc": 0.31,
-      "paidCompetition": 0.32
+      "topicId": null,
+      "source": {
+        "provider": "openseo",
+        "dataset": "Thailand exact keyword metrics 2026-11-27",
+        "method": "get_keyword_metrics after research_keywords seed discovery",
+        "researchedAt": "2026-11-27",
+        "sourceUrl": null,
+        "limitations": [
+          "Provider estimates; not medical evidence or publication approval."
+        ]
+      },
+      "metrics": {
+        "searchVolume": 110,
+        "keywordDifficulty": 0,
+        "cpc": 0.31,
+        "paidCompetition": 0.32
+      },
+      "serpFeatures": []
     },
     {
       "id": "KW-TH-RESEARCH-000005",
       "keyword": "ผลข้างเคียงของปากกาลดน้ำหนัก",
+      "locale": "th",
+      "market": "TH",
+      "searchEngine": "google",
       "intent": "unknown",
       "evidenceState": "verified",
-      "searchVolume": null,
-      "keywordDifficulty": null,
-      "cpc": null,
-      "paidCompetition": null,
-      "limitation": "Provider returned no measurable search volume for this exact query."
+      "topicId": null,
+      "source": {
+        "provider": "openseo",
+        "dataset": "Thailand exact keyword metrics 2026-11-27",
+        "method": "get_keyword_metrics after research_keywords seed discovery",
+        "researchedAt": "2026-11-27",
+        "sourceUrl": null,
+        "limitations": [
+          "Provider returned no measurable search volume for this exact query."
+        ]
+      },
+      "metrics": {
+        "searchVolume": null,
+        "keywordDifficulty": null,
+        "cpc": null,
+        "paidCompetition": null
+      },
+      "serpFeatures": []
     }
   ]
 }

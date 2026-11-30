@@ -45,6 +45,9 @@ describe("international SEO audit", () => {
               sourceRevision: 1,
               targetRevision: 1,
               contentHash: "hash-1",
+              reviewerId: "REV-1",
+              reviewScope: ["language"],
+              reviewDate: "2026-11-27",
             },
           },
         ],
@@ -105,6 +108,34 @@ describe("international SEO audit", () => {
         "I18N_TRANSLATION_REVISION_MISMATCH",
         "I18N_KEYWORD_MAPPING_MISSING",
         "I18N_JURISDICTION_MISMATCH",
+      ]),
+    );
+  });
+
+  it("requires a self hreflang and a real translation review record", () => {
+    const source = "https://okoct.com/th/articles/glp-1/";
+    const issues = analyzeInternational({
+      pages: [page(source, "th", [])],
+      translations: [
+        {
+          sourceArticleId: "ART-TH",
+          targetArticleId: "ART-EN",
+          sourceRevision: 1,
+          targetRevision: 1,
+          targetPublished: true,
+          review: {
+            sourceRevision: 1,
+            targetRevision: 1,
+            contentHash: "hash-1",
+          },
+        },
+      ],
+    });
+
+    expect(issues.map((issue) => issue.ruleId)).toEqual(
+      expect.arrayContaining([
+        "I18N_HREFLANG_SELF",
+        "I18N_TRANSLATION_REVIEW_REQUIRED",
       ]),
     );
   });

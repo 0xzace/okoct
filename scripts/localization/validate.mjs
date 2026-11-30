@@ -1,4 +1,32 @@
 const LOCALES = ["th", "en", "zh-Hans"];
+const INTENTS = [
+  "informational",
+  "navigational",
+  "commercial-investigation",
+  "transactional",
+  "mixed",
+  "unknown",
+];
+const EVIDENCE_STATES = [
+  "verified",
+  "candidate",
+  "inference",
+  "pending",
+  "blocked",
+];
+const PROVIDERS = [
+  "google-keyword-planner",
+  "google-trends",
+  "google-autocomplete",
+  "google-related-searches",
+  "search-console",
+  "openseo",
+  "dataforseo",
+  "ahrefs",
+  "semrush",
+  "manual",
+  "user-supplied",
+];
 
 export function validateMarketRecord(record) {
   const errors = [];
@@ -20,15 +48,168 @@ export function validateKeywordRecords(records) {
   const errors = [];
   const ids = new Set();
   for (const record of records) {
+    if (typeof record.id !== "string" || !/^KW-[A-Z0-9-]+$/.test(record.id))
+      errors.push(`keyword ID invalid: ${record.id ?? "missing"}`);
     if (ids.has(record.id)) errors.push(`duplicate keyword ID: ${record.id}`);
     ids.add(record.id);
+    if (typeof record.keyword !== "string" || !record.keyword.trim())
+      errors.push(`keyword text missing: ${record.id}`);
     if (record.market !== "TH")
       errors.push(`keyword market mismatch: ${record.id}`);
     if (!LOCALES.includes(record.locale))
       errors.push(`keyword locale invalid: ${record.id}`);
-    if (record.metrics?.searchVolume !== null) {
-      errors.push(`unknown search volume must remain null: ${record.id}`);
+    if (record.searchEngine !== "google")
+      errors.push(`keyword search engine invalid: ${record.id}`);
+    if (!INTENTS.includes(record.intent))
+      errors.push(`keyword intent invalid: ${record.id}`);
+    if (!EVIDENCE_STATES.includes(record.evidenceState))
+      errors.push(`keyword evidence state invalid: ${record.id}`);
+
+    const source = record.source;
+    if (!source || !PROVIDERS.includes(source.provider))
+      errors.push(`keyword provider invalid: ${record.id}`);
+    for (const field of ["dataset", "method", "researchedAt"]) {
+      if (!source?.[field])
+        errors.push(`keyword provenance missing ${field}: ${record.id}`);
     }
+    if (!Array.isArray(source?.limitations))
+      errors.push(`keyword limitations missing: ${record.id}`);
+
+    const metrics = record.metrics;
+    for (const field of [
+      "searchVolume",
+      "keywordDifficulty",
+      "cpc",
+      "paidCompetition",
+    ]) {
+      const value = metrics?.[field];
+      if (
+        value !== null &&
+        value !== undefined &&
+        (typeof value !== "number" || !Number.isFinite(value) || value < 0)
+      ) {
+        errors.push(`keyword metric invalid ${field}: ${record.id}`);
+      }
+    }
+  }
+  return errors;
+}
+
+function parseCsv(input) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+
+  for (let index = 0; index < input.length; index += 1) {
+    const character = input[index];
+    const next = input[index + 1];
+    if (character === '"' && quoted && next === '"') {
+      cell += '"';
+      index += 1;
+    } else if (character === '"') {
+      quoted = !quoted;
+    } else if (character === "," && !quoted) {
+      row.push(cell);
+      cell = "";
+    } else if ((character === "\n" || character === "\r") && !quoted) {
+      if (character === "\r" && next === "\n") index += 1;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += character;
+    }
+  }
+  if (cell || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+
+  const headers = rows.shift() ?? [];
+  return rows
+    .filter((values) => values.some((value) => value !== ""))
+    .map((values) =>
+      Object.fromEntries(
+        headers.map((header, index) => [header, values[index] ?? ""]),
+      ),
+    );
+}
+
+function nullableNumber(value) {
+  if (value === "" || value === undefined || value === null) return null;
+  return Number(value);
+}
+
+function csvKeywordRecords(input) {
+  return parseCsv(input).map((row) => ({
+    id: row.id ?? "",
+    keyword: row.keyword ?? "",
+    locale: row.locale ?? "",
+    market: row.market ?? "",
+    searchEngine: "google",
+    intent: row.intent || "informational",
+    evidenceState: row.evidenceState || "pending",
+    topicId: row.topicId || null,
+    source: {
+      provider: row.provider || "manual",
+      dataset: row.dataset || "imported dataset",
+      method: row.method || "import",
+      researchedAt: row.researchedAt || row.researchDate || "",
+      sourceUrl: row.sourceUrl || null,
+      limitations: row.limitations
+        ? row.limitations.split("|").filter(Boolean)
+        : [],
+    },
+    metrics: {
+      searchVolume: nullableNumber(row.searchVolume),
+      keywordDifficulty: nullableNumber(row.keywordDifficulty),
+      cpc: nullableNumber(row.cpc),
+      paidCompetition: nullableNumber(row.paidCompetition),
+    },
+    serpFeatures: row.serpFeatures
+      ? row.serpFeatures.split("|").filter(Boolean)
+      : [],
+  }));
+}
+
+export function parseKeywordImport(input, format) {
+  let records;
+  try {
+    records = format === "csv" ? csvKeywordRecords(input) : JSON.parse(input);
+  } catch (error) {
+    return {
+      records: [],
+      errors: [error instanceof Error ? error.message : String(error)],
+    };
+  }
+  if (!Array.isArray(records) && Array.isArray(records?.records)) {
+    records = records.records;
+  }
+  if (!Array.isArray(records))
+    return { records: [], errors: ["keyword import must be an array"] };
+  return { records, errors: validateKeywordRecords(records) };
+}
+
+export function validateSerpRecords(records) {
+  const errors = [];
+  const ids = new Set();
+  for (const record of records) {
+    if (!/^SERP-[A-Z0-9-]+$/.test(record.id ?? ""))
+      errors.push(`SERP ID invalid: ${record.id ?? "missing"}`);
+    if (ids.has(record.id)) errors.push(`duplicate SERP ID: ${record.id}`);
+    ids.add(record.id);
+    if (
+      !record.keyword ||
+      record.market !== "TH" ||
+      !LOCALES.includes(record.locale)
+    )
+      errors.push(`SERP market/locale/keyword invalid: ${record.id}`);
+    if (!Array.isArray(record.organicResults))
+      errors.push(`SERP organic results missing: ${record.id}`);
+    if (!EVIDENCE_STATES.includes(record.evidenceState))
+      errors.push(`SERP evidence state invalid: ${record.id}`);
   }
   return errors;
 }

@@ -30,7 +30,10 @@ export type ResearchMetrics = {
   searchVolume: number | null;
   keywordDifficulty: number | null;
   cpc: number | null;
+  paidCompetition?: number | null;
 };
+
+export type ResearchIntent = SearchIntent | "unknown";
 
 export type KeywordResearchRecord = {
   id: string;
@@ -38,7 +41,7 @@ export type KeywordResearchRecord = {
   locale: Locale;
   market: "TH";
   searchEngine: "google";
-  intent: SearchIntent;
+  intent: ResearchIntent;
   evidenceState: ResearchEvidenceState;
   topicId: string | null;
   source: ResearchSource;

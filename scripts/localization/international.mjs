@@ -10,13 +10,20 @@ function issue(ruleId, url, description, evidence, suggestedFix) {
     description,
     evidence,
     suggestedFix,
-    detectedAt: new Date().toISOString(),
     ruleVersion: "0.5.0",
   };
 }
 
 function isContentPage(url) {
   return /\/(articles|topics)\//.test(url);
+}
+
+function isRootEntry(url) {
+  try {
+    return new URL(url).pathname === "/";
+  } catch {
+    return false;
+  }
 }
 
 /** 审计国际化静态页面和研究关系。 @param {{ pages?: any[], translations?: any[], keywordMappings?: any[], regulatoryReferences?: any[] }} input */
@@ -71,6 +78,24 @@ export function analyzeInternational(input) {
     }
 
     const alternates = page.alternates ?? [];
+    if (
+      !page.noindex &&
+      !isRootEntry(page.url) &&
+      !alternates.some(
+        (alternate) =>
+          alternate.hreflang === page.language && alternate.href === page.url,
+      )
+    ) {
+      issues.push(
+        issue(
+          "I18N_HREFLANG_SELF",
+          page.url,
+          "Indexable localized page does not reference itself with hreflang.",
+          page.language || "missing",
+          "Add a self-referencing hreflang alternate.",
+        ),
+      );
+    }
     if (!page.noindex) {
       for (const alternate of alternates) {
         if (!HREFLANG_CODES.has(alternate.hreflang)) {
@@ -145,6 +170,22 @@ export function analyzeInternational(input) {
   }
 
   for (const translation of translations) {
+    if (
+      !translation.review?.reviewerId ||
+      !Array.isArray(translation.review.reviewScope) ||
+      translation.review.reviewScope.length === 0 ||
+      !translation.review.reviewDate
+    ) {
+      issues.push(
+        issue(
+          "I18N_TRANSLATION_REVIEW_REQUIRED",
+          translation.targetArticleId,
+          "Translation relationship requires a real reviewer, scope, and review date.",
+          JSON.stringify(translation.review ?? null),
+          "Bind the relationship to a completed professional translation review.",
+        ),
+      );
+    }
     if (!translation.targetPublished) {
       issues.push(
         issue(

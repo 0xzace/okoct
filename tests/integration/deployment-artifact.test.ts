@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -57,6 +57,13 @@ describe("deployment artifact contract", () => {
         errors: [],
       },
     );
+
+    const downloadedRoot = join(root, "downloaded", "okoct-release");
+    await cp(output, downloadedRoot, { recursive: true });
+
+    await expect(
+      validateArtifact({ artifact: downloadedRoot }),
+    ).resolves.toMatchObject({ passed: true, errors: [] });
   });
 
   it("rejects an artifact missing required static files", async () => {
@@ -103,5 +110,33 @@ describe("deployment artifact contract", () => {
 
     expect(result.passed).toBe(false);
     expect(result.errors).toContain("manifest hash mismatch: dist/index.html");
+  });
+
+  it("rejects files not listed in the manifest and manifest paths outside the root", async () => {
+    const root = await mkdtemp(join(tmpdir(), "okoct-artifact-manifest-"));
+    const dist = await createDist(root);
+    const output = join(root, "artifact");
+    await packageArtifact({ dist, output });
+    await writeFile(join(output, "dist", "unlisted.js"), "unlisted");
+
+    const unlisted = await validateArtifact({ artifact: output });
+
+    expect(unlisted.passed).toBe(false);
+    expect(unlisted.errors).toContain(
+      "unlisted artifact file: dist/unlisted.js",
+    );
+
+    const manifest = JSON.parse(
+      await readFile(join(output, "manifest.json"), "utf8"),
+    );
+    manifest.entries.push({ path: "../outside", bytes: 0, sha256: "" });
+    await writeFile(join(output, "manifest.json"), JSON.stringify(manifest));
+
+    const traversal = await validateArtifact({ artifact: output });
+
+    expect(traversal.passed).toBe(false);
+    expect(traversal.errors).toContain(
+      "manifest path escapes artifact root: ../outside",
+    );
   });
 });

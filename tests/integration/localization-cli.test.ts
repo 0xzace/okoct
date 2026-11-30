@@ -32,4 +32,23 @@ describe("localization CLI", () => {
       approved: 0,
     });
   });
+
+  it("validates JSON keyword and SERP imports instead of accepting any non-empty file", () => {
+    expect(
+      run(
+        "keyword:import",
+        "--input",
+        "seo-lab/keywords/th/researched-2026-11-27.json",
+        "--format",
+        "json",
+      ),
+    ).toContain('"ok": true');
+    expect(
+      run("serp:import", "--input", "seo-lab/serp/researched-2026-11-27.json"),
+    ).toContain('"ok": true');
+  });
+
+  it("returns a nonzero exit code when external SERP research is blocked", () => {
+    expect(() => run("serp:report")).toThrow();
+  });
 });
