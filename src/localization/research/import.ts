@@ -223,15 +223,29 @@ function parseCsv(input: string): Record<string, string>[] {
     row.push(cell);
     rows.push(row);
   }
+  if (quoted) throw new Error("CSV contains an unterminated quoted field");
 
   const headers = rows.shift() ?? [];
-  return rows
-    .filter((values) => values.some((value) => value !== ""))
-    .map((values) =>
-      Object.fromEntries(
-        headers.map((header, index) => [header, values[index] ?? ""]),
-      ),
-    );
+  if (
+    headers.length === 0 ||
+    headers.some((header) => !header) ||
+    new Set(headers).size !== headers.length
+  ) {
+    throw new Error("CSV headers must be non-empty and unique");
+  }
+  const dataRows = rows.filter((values) =>
+    values.some((value) => value !== ""),
+  );
+  for (const values of dataRows) {
+    if (values.length !== headers.length) {
+      throw new Error("CSV row width does not match the header");
+    }
+  }
+  return dataRows.map((values) =>
+    Object.fromEntries(
+      headers.map((header, index) => [header, values[index] ?? ""]),
+    ),
+  );
 }
 
 function parseInput(input: string, format: "json" | "csv"): unknown[] {

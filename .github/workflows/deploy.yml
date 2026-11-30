@@ -2,6 +2,15 @@ name: Deploy
 
 on:
   workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: "Successful CI commit SHA whose artifact should be deployed"
+        required: true
+        type: string
+      ci_run_id:
+        description: "Successful CI workflow run ID for that commit"
+        required: true
+        type: string
 
 permissions:
   actions: read
@@ -23,35 +32,37 @@ jobs:
     steps:
       - name: Checkout source for manual deployment
         uses: actions/checkout@v4
-
-      - name: Setup pnpm for manual deployment
-        uses: pnpm/action-setup@v4
         with:
-          version: 10.24.0
+          ref: ${{ inputs.commit_sha }}
 
-      - name: Setup Node.js for manual deployment
-        uses: actions/setup-node@v4
+      - name: Verify CI run identity
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CI_RUN_ID: ${{ inputs.ci_run_id }}
+          EXPECTED_SHA: ${{ inputs.commit_sha }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.head_sha')"
+          conclusion="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CI_RUN_ID}" --jq '.conclusion')"
+          test "$actual_sha" = "$EXPECTED_SHA"
+          test "$conclusion" = "success"
+
+      - name: Download verified CI artifact
+        uses: actions/download-artifact@v4
         with:
-          node-version: 24.22.3
-          cache: pnpm
+          name: okoct-release-${{ inputs.commit_sha }}
+          path: ${{ runner.temp }}/okoct-release
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.ci_run_id }}
 
-      - name: Install dependencies for manual deployment
-        run: pnpm install --frozen-lockfile
-
-      - name: Install Playwright browser for manual deployment
-        run: pnpm exec playwright install --with-deps chromium
-
-      - name: Build static site for manual deployment
-        run: pnpm verify && pnpm seo:compare && pnpm artifact:package
-
-      - name: Validate manual static artifact
-        run: node scripts/deployment/artifact.mjs validate --artifact .artifacts/okoct-release
+      - name: Validate downloaded CI artifact
+        run: node scripts/deployment/artifact.mjs validate --artifact "${{ runner.temp }}/okoct-release"
 
       - name: Validate selected static artifact
-        run: test -f .artifacts/okoct-release/dist/index.html && test -f .artifacts/okoct-release/dist/robots.txt && test -f .artifacts/okoct-release/dist/sitemap.xml
+        run: test -f "${{ runner.temp }}/okoct-release/dist/index.html" && test -f "${{ runner.temp }}/okoct-release/dist/robots.txt" && test -f "${{ runner.temp }}/okoct-release/dist/sitemap.xml"
 
       - name: Package static artifact
-        run: tar -C .artifacts/okoct-release/dist -czf "$RUNNER_TEMP/okoct-dist.tar.gz" .
+        run: tar -C "${{ runner.temp }}/okoct-release/dist" -czf "$RUNNER_TEMP/okoct-dist.tar.gz" .
 
       - name: Configure deployment SSH
         env:

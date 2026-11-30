@@ -131,15 +131,29 @@ function parseCsv(input) {
     row.push(cell);
     rows.push(row);
   }
+  if (quoted) throw new Error("CSV contains an unterminated quoted field");
 
   const headers = rows.shift() ?? [];
-  return rows
-    .filter((values) => values.some((value) => value !== ""))
-    .map((values) =>
-      Object.fromEntries(
-        headers.map((header, index) => [header, values[index] ?? ""]),
-      ),
-    );
+  if (
+    headers.length === 0 ||
+    headers.some((header) => !header) ||
+    new Set(headers).size !== headers.length
+  ) {
+    throw new Error("CSV headers must be non-empty and unique");
+  }
+  const dataRows = rows.filter((values) =>
+    values.some((value) => value !== ""),
+  );
+  for (const values of dataRows) {
+    if (values.length !== headers.length) {
+      throw new Error("CSV row width does not match the header");
+    }
+  }
+  return dataRows.map((values) =>
+    Object.fromEntries(
+      headers.map((header, index) => [header, values[index] ?? ""]),
+    ),
+  );
 }
 
 function nullableNumber(value) {
@@ -338,7 +352,7 @@ export function validateTranslationReviews(records, currentRevisions = []) {
       errors.push(
         `translation review date invalid: ${record.targetArticleId ?? "missing"}`,
       );
-    if (currentRevisions.length > 0) {
+    if (records.length > 0) {
       const source = current.get(record.sourceArticleId);
       const target = current.get(record.targetArticleId);
       if (!source || !target) {
@@ -382,7 +396,11 @@ export function validateRegulatoryUsages(usages, sources) {
       );
       continue;
     }
-    if (!usage.jurisdiction || usage.jurisdiction !== source.jurisdiction) {
+    if (
+      !usage.jurisdiction ||
+      usage.jurisdiction !== source.jurisdiction ||
+      source.jurisdiction !== "Thailand"
+    ) {
       errors.push(`regulatory usage jurisdiction mismatch: ${usage.sourceId}`);
     }
   }

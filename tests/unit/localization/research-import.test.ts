@@ -96,6 +96,20 @@ describe("international research import", () => {
     );
   });
 
+  it("rejects malformed CSV rows and unterminated quotes", () => {
+    const extraColumn = parseKeywordImport(
+      "id,keyword\nKW-TH-000005,GLP-1,extra",
+      "csv",
+    );
+    const unterminated = parseKeywordImport(
+      'id,keyword\nKW-TH-000006,"GLP-1',
+      "csv",
+    );
+
+    expect(extraColumn.issues[0]?.code).toBe("RESEARCH_IMPORT_INVALID");
+    expect(unterminated.issues[0]?.code).toBe("RESEARCH_IMPORT_INVALID");
+  });
+
   it("rejects duplicates, market mismatch, unsupported providers, and invalid metrics", () => {
     const result = parseKeywordImport(
       JSON.stringify([

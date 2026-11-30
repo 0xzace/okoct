@@ -48,7 +48,8 @@ describe("localization CLI", () => {
     ).toContain('"ok": true');
   });
 
-  it("returns a nonzero exit code when external SERP research is blocked", () => {
-    expect(() => run("serp:report")).toThrow();
+  it("reports retained SERP evidence without claiming live research", () => {
+    expect(run("serp:report")).toContain("verified record");
+    expect(run("competitor:report")).toContain("candidate SEO observation");
   });
 });

@@ -256,14 +256,26 @@ async function run() {
     return;
   }
 
-  if (["serp:report", "competitor:report"].includes(command)) {
-    const report = {
-      status: "pending",
-      evidenceState: "blocked",
-      message: "No authorized external research records are present.",
-    };
-    output(report);
-    process.exitCode = 1;
+  if (command === "serp:report") {
+    const report = await readJson("seo-lab/serp/researched-2026-11-27.json");
+    const verified = report.records.filter(
+      (record) => record.evidenceState === "verified",
+    ).length;
+    output(
+      { ...report, status: verified > 0 ? "verified" : "pending" },
+      `SERP report: ${verified} verified record(s), ${report.records.length - verified} pending record(s)`,
+    );
+    return;
+  }
+
+  if (command === "competitor:report") {
+    const report = await readJson(
+      "seo-lab/competitors/observed-2026-11-27.json",
+    );
+    output(
+      report,
+      `Competitor report: ${report.records.length} candidate SEO observation(s)`,
+    );
     return;
   }
 
