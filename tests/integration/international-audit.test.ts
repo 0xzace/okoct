@@ -40,6 +40,7 @@ describe("international SEO audit", () => {
             targetArticleId: "ART-EN",
             sourceRevision: 1,
             targetRevision: 1,
+            sourceContentHash: "hash-1",
             targetPublished: true,
             review: {
               sourceRevision: 1,

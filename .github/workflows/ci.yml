@@ -42,6 +42,12 @@ jobs:
       - name: Run SEO regression comparison
         run: pnpm seo:compare
 
+      - name: Run localization validation
+        run: pnpm localization:validate
+
+      - name: Run international SEO audit
+        run: pnpm localization:audit
+
       - name: Package verified static artifact
         run: pnpm artifact:package
 

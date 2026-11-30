@@ -78,9 +78,12 @@ async function copyReports(reports, output) {
 
   for (const report of reports) {
     if (!(await exists(report))) continue;
-    await cp(report, join(reportsDirectory, basename(report)), {
-      recursive: true,
-    });
+    const reportStat = await stat(report);
+    if (reportStat.isDirectory()) {
+      await cp(report, reportsDirectory, { recursive: true });
+    } else {
+      await cp(report, join(reportsDirectory, basename(report)));
+    }
   }
 }
 
@@ -151,6 +154,14 @@ async function validateRequiredFiles(artifact, errors) {
 
 async function validateManifestEntries(artifact, manifest, errors) {
   if (!manifest?.entries) return;
+
+  const entryPaths = manifest.entries.map((entry) => entry.path).sort();
+  const listedPaths = Array.isArray(manifest.files)
+    ? [...manifest.files].sort()
+    : [];
+  if (JSON.stringify(entryPaths) !== JSON.stringify(listedPaths)) {
+    addError(errors, "manifest files list does not match manifest entries");
+  }
 
   for (const entry of manifest.entries) {
     const path = resolve(artifact, entry.path);

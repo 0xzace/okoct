@@ -61,8 +61,10 @@ export type SerpResearchRecord = {
   evidenceState: ResearchEvidenceState;
   organicResults: readonly {
     position: number;
-    url: string;
+    url: string | null;
     title: string;
+    domain?: string;
+    seenIn?: number;
   }[];
   serpFeatures: readonly string[];
   source: ResearchSource;

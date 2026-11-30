@@ -60,7 +60,7 @@
     "seo:lighthouse": "node scripts/seo/run-lighthouse.mjs",
     "artifact:package": "node scripts/deployment/artifact.mjs package --dist dist --output .artifacts/okoct-release --reports seo-lab/reports,seo-lab/baselines/seo-audit.json",
     "artifact:validate": "node scripts/deployment/artifact.mjs validate --artifact .artifacts/okoct-release",
-    "verify:static": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm validate:content && pnpm test:unit && pnpm build && pnpm test:integration && pnpm validate:seo && pnpm seo:audit && pnpm seo:gate",
+    "verify:static": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm validate:content && pnpm test:unit && pnpm build && pnpm test:integration && pnpm validate:seo && pnpm seo:audit && pnpm seo:gate && pnpm localization:validate && pnpm localization:audit",
     "verify": "pnpm verify:static && pnpm test:e2e"
   },
   "dependencies": {

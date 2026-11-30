@@ -55,9 +55,13 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: pnpm install --frozen-lockfile
 
+      - name: Install Playwright browser for manual deployment
+        if: github.event_name == 'workflow_dispatch'
+        run: pnpm exec playwright install --with-deps chromium
+
       - name: Build static site for manual deployment
         if: github.event_name == 'workflow_dispatch'
-        run: pnpm build && pnpm artifact:package
+        run: pnpm verify && pnpm artifact:package
 
       - name: Download verified CI artifact
         if: github.event_name == 'workflow_run'

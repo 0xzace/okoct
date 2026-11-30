@@ -48,8 +48,8 @@ describe("international research import", () => {
 
   it("imports CSV records and supports quoted keywords", () => {
     const csv = [
-      "id,keyword,locale,market,provider,evidenceState,researchedAt,searchVolume,keywordDifficulty,cpc",
-      'KW-TH-000002,"GLP-1 คืออะไร",th,TH,manual,pending,2026-11-27,,,',
+      "id,keyword,locale,market,provider,dataset,method,evidenceState,researchedAt,limitations,searchVolume,keywordDifficulty,cpc",
+      'KW-TH-000002,"GLP-1 คืออะไร",th,TH,manual,"V0.5 import","manual import",pending,2026-11-27,"candidate record",,,',
     ].join("\n");
 
     const result = parseKeywordImport(csv, "csv");

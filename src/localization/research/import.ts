@@ -157,14 +157,14 @@ function fromRow(row: Record<string, string>): KeywordResearchRecord {
     locale: row.locale as KeywordResearchRecord["locale"],
     market: row.market as "TH",
     searchEngine: "google",
-    intent: (row.intent || "informational") as KeywordResearchRecord["intent"],
+    intent: (row.intent || "") as KeywordResearchRecord["intent"],
     evidenceState: (row.evidenceState ||
-      "pending") as KeywordResearchRecord["evidenceState"],
+      "") as KeywordResearchRecord["evidenceState"],
     topicId: row.topicId || null,
     source: {
-      provider: (row.provider || "manual") as ResearchProvider,
-      dataset: row.dataset || "imported dataset",
-      method: row.method || "import",
+      provider: (row.provider || "") as ResearchProvider,
+      dataset: row.dataset || "",
+      method: row.method || "",
       researchedAt: row.researchedAt || row.researchDate || "",
       sourceUrl: row.sourceUrl || null,
       limitations: row.limitations

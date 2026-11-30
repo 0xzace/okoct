@@ -6,6 +6,7 @@ import {
   parseKeywordImport,
   validateKeywordRecords,
   validateMarketRecord,
+  validateRegulatoryRecords,
   validateSerpRecords,
   validateTerminologyRecords,
 } from "./validate.mjs";
@@ -116,11 +117,23 @@ async function run() {
   }
 
   if (command === "translation:status") {
+    const records = await readJson(
+      "editorial/translation-reviews/records.json",
+    );
+    const approved = records.filter(
+      (record) => record.status === "approved",
+    ).length;
     output({
-      status: "pending",
-      approved: 0,
-      records: 0,
-      message: "No professional translation review records are present.",
+      status:
+        records.length > 0 && approved === records.length
+          ? "approved"
+          : "pending",
+      approved,
+      records: records.length,
+      message:
+        records.length > 0
+          ? "Translation review status is derived from Git records."
+          : "No professional translation review records are present.",
     });
     return;
   }
@@ -132,11 +145,15 @@ async function run() {
       "seo-lab/keywords/th/researched-2026-11-27.json",
     );
     const terminology = await readJson("editorial/terminology/registry.json");
+    const regulatory = await readJson(
+      "editorial/regulatory-research/sources.json",
+    );
     const errors = [
       ...validateMarketRecord(market),
       ...validateKeywordRecords(keywords),
       ...validateKeywordRecords(researched.records),
       ...validateTerminologyRecords(terminology),
+      ...validateRegulatoryRecords(regulatory),
     ];
     if (errors.length > 0) return fail(errors.join("; "));
     output({
@@ -145,6 +162,7 @@ async function run() {
       keywords: keywords.length,
       researchedKeywords: researched.records.length,
       terminology: terminology.length,
+      regulatorySources: regulatory.length,
     });
     return;
   }
@@ -154,8 +172,14 @@ async function run() {
     const translationReviews = await readJson(
       "editorial/translation-reviews/records.json",
     );
+    const regulatorySources = await readJson(
+      "editorial/regulatory-research/sources.json",
+    );
     const regulatoryUsages = await readJson(
       "seo-lab/localization/regulatory-usage.json",
+    );
+    const regulatoryById = new Map(
+      regulatorySources.map((source) => [source.id, source]),
     );
     const report = {
       evidenceState: "verified",
@@ -163,7 +187,10 @@ async function run() {
       issues: analyzeInternational({
         pages: crawl.pages,
         translations: translationReviews,
-        regulatoryReferences: regulatoryUsages,
+        regulatoryReferences: regulatoryUsages.map((usage) => ({
+          ...regulatoryById.get(usage.sourceId),
+          ...usage,
+        })),
       }),
     };
     await mkdir(resolve(root, "seo-lab/reports"), { recursive: true });

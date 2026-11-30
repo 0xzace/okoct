@@ -212,7 +212,7 @@ export function analyzeInternational(input) {
       );
     }
     if (
-      translation.sourceContentHash &&
+      !translation.sourceContentHash ||
       translation.review?.contentHash !== translation.sourceContentHash
     ) {
       issues.push(

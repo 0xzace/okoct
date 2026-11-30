@@ -149,18 +149,18 @@ function csvKeywordRecords(input) {
     locale: row.locale ?? "",
     market: row.market ?? "",
     searchEngine: "google",
-    intent: row.intent || "informational",
-    evidenceState: row.evidenceState || "pending",
+    intent: row.intent || "",
+    evidenceState: row.evidenceState || "",
     topicId: row.topicId || null,
     source: {
-      provider: row.provider || "manual",
-      dataset: row.dataset || "imported dataset",
-      method: row.method || "import",
+      provider: row.provider || "",
+      dataset: row.dataset || "",
+      method: row.method || "",
       researchedAt: row.researchedAt || row.researchDate || "",
       sourceUrl: row.sourceUrl || null,
       limitations: row.limitations
         ? row.limitations.split("|").filter(Boolean)
-        : [],
+        : null,
     },
     metrics: {
       searchVolume: nullableNumber(row.searchVolume),
@@ -206,10 +206,30 @@ export function validateSerpRecords(records) {
       !LOCALES.includes(record.locale)
     )
       errors.push(`SERP market/locale/keyword invalid: ${record.id}`);
+    if (!record.keywordId || record.searchEngine !== "google" || !record.device)
+      errors.push(`SERP typed fields missing: ${record.id}`);
+    if (!record.searchedAt || !record.method)
+      errors.push(`SERP provenance missing: ${record.id}`);
     if (!Array.isArray(record.organicResults))
       errors.push(`SERP organic results missing: ${record.id}`);
     if (!EVIDENCE_STATES.includes(record.evidenceState))
       errors.push(`SERP evidence state invalid: ${record.id}`);
+    if (
+      !record.source ||
+      record.source.provider !== "openseo" ||
+      !record.source.dataset ||
+      !record.source.researchedAt
+    )
+      errors.push(`SERP source provenance missing: ${record.id}`);
+    for (const result of record.organicResults ?? []) {
+      if (
+        !Number.isInteger(result.position) ||
+        result.position < 1 ||
+        !result.title
+      ) {
+        errors.push(`SERP organic result invalid: ${record.id}`);
+      }
+    }
   }
   return errors;
 }
@@ -228,6 +248,35 @@ export function validateTerminologyRecords(records) {
     ) {
       errors.push(`medical reviewer missing: ${record.id}`);
     }
+  }
+  return errors;
+}
+
+export function validateRegulatoryRecords(records) {
+  const errors = [];
+  const ids = new Set();
+  for (const record of records) {
+    if (!/^SRC-[A-Z0-9-]+$/.test(record.id ?? ""))
+      errors.push(`regulatory ID invalid: ${record.id ?? "missing"}`);
+    if (ids.has(record.id))
+      errors.push(`duplicate regulatory ID: ${record.id}`);
+    ids.add(record.id);
+    if (!record.publisher || !record.jurisdiction || !record.documentType)
+      errors.push(`regulatory provenance missing: ${record.id}`);
+    try {
+      const url = new URL(record.url);
+      if (!/^https?:$/.test(url.protocol))
+        throw new Error("unsupported protocol");
+    } catch {
+      errors.push(`regulatory URL invalid: ${record.id}`);
+    }
+    if (
+      !record.accessDate ||
+      !["pending", "verified", "deprecated"].includes(record.verificationStatus)
+    )
+      errors.push(`regulatory status/date invalid: ${record.id}`);
+    if (!Array.isArray(record.applicableTopics))
+      errors.push(`regulatory topics missing: ${record.id}`);
   }
   return errors;
 }
