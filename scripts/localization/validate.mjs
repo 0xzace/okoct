@@ -303,6 +303,7 @@ export function validateSerpRecords(records, keywordIds = null) {
     }
     if (
       record.evidenceState === "verified" &&
+      Array.isArray(record.organicResults) &&
       record.organicResults.length === 0
     ) {
       errors.push(`verified SERP requires organic results: ${record.id}`);

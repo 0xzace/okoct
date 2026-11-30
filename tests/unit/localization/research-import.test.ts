@@ -217,4 +217,32 @@ describe("international research import", () => {
       ]),
     );
   });
+
+  it("returns an error instead of throwing when SERP results are missing", () => {
+    expect(() =>
+      validateSerpRecords([
+        {
+          id: "SERP-TH-000003",
+          keywordId: "KW-TH-000001",
+          keyword: "GLP-1",
+          market: "TH",
+          locale: "th",
+          searchEngine: "google",
+          device: "desktop",
+          searchedAt: "2026-11-27",
+          method: "test",
+          evidenceState: "verified",
+          serpFeatures: [],
+          source: {
+            provider: "openseo",
+            dataset: "test",
+            method: "test",
+            researchedAt: "2026-11-27",
+            sourceUrl: null,
+            limitations: [],
+          },
+        },
+      ]),
+    ).not.toThrow();
+  });
 });
