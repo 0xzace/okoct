@@ -16,6 +16,7 @@ seo-lab/reports/*
 !seo-lab/reports/MEDICAL-TERMINOLOGY-REPORT.md
 !seo-lab/reports/REGULATORY-SOURCE-REPORT.md
 !seo-lab/reports/INTERNATIONAL-SEO-AUDIT.md
+!seo-lab/reports/THAI-SEO-CONTENT-PLAN-*.md
 seo-lab/audits/*
 !seo-lab/audits/.gitkeep
 .playwright-cli/
